@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>스페셜오퍼 - 후추</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-gray-50">
+
+  <!-- ============================================ -->
+  <!-- 헤더 (메인과 톤 통일) -->
+  <!-- ============================================ -->
+  <header class="bg-slate-950 text-white sticky top-0 z-50 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-6 py-4">
+      <div class="flex items-center justify-between gap-4">
+        <div class="flex items-center gap-6 min-w-0">
+          <a href="./main.html" class="flex items-center gap-2 font-bold text-white">
+            <span class="inline-flex w-8 h-8 rounded-lg bg-blue-600 items-center justify-center text-white">w</span>
+            <span class="text-xl tracking-tight">whochoo</span>
+          </a>
+
+          <nav class="hidden lg:flex items-center space-x-8">
+            <a href="./main.html" class="text-gray-200 hover:text-white">홈</a>
+            <a href="./special-offer.html" class="text-white font-semibold">스페셜오퍼</a>
+            <a href="./inquiry-management.html" class="text-gray-200 hover:text-white">문의 관리</a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <a href="#" class="hidden sm:inline-block text-gray-400 hover:text-white text-sm">Contact Us</a>
+          <div id="header-auth" class="flex items-center gap-2">
+            <button type="button" id="btn-login" class="bg-blue-600 text-white px-4 py-2 rounded-full hover:bg-blue-700 font-semibold text-sm">로그인</button>
+            <div id="header-logged-in" class="hidden items-center gap-2">
+              <button type="button" id="btn-notification" class="relative p-2 rounded-full text-white hover:bg-white/10 transition-colors" title="알림">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+                <span id="notification-badge" class="absolute -top-0.5 -right-0.5 w-4 h-4 bg-red-500 rounded-full text-[10px] text-white flex items-center justify-center font-bold">3</span>
+              </button>
+              <a href="./mypage.html" id="btn-profile" class="flex items-center gap-2 rounded-full focus:outline-none ring-2 ring-transparent hover:ring-white/50" title="마이페이지">
+                <span id="header-profile-img" class="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center text-white font-semibold text-sm border-2 border-white/40">U</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div id="notification-overlay" class="fixed inset-0 z-[100] hidden" aria-hidden="true">
+    <div class="absolute inset-0 bg-black/50" id="notification-overlay-backdrop"></div>
+    <div class="absolute top-20 right-4 sm:right-6 max-w-sm w-full bg-white rounded-xl shadow-xl border border-gray-200 overflow-hidden" id="notification-panel">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-gray-200 bg-gray-50">
+        <h3 class="font-semibold text-gray-900">알림</h3>
+        <button type="button" id="notification-close" class="p-1 rounded-lg text-gray-500 hover:bg-gray-200 hover:text-gray-700">&times;</button>
+      </div>
+      <ul class="max-h-80 overflow-y-auto">
+        <li class="px-4 py-3 border-b border-gray-100 hover:bg-gray-50"><p class="text-sm font-medium text-gray-900">스페셜오퍼 입찰이 도착했어요</p><p class="text-xs text-gray-500 mt-0.5">SO-2026-001 · 방금 전</p></li>
+        <li class="px-4 py-3 border-b border-gray-100 hover:bg-gray-50"><p class="text-sm font-medium text-gray-900">문의 답변이 도착했어요</p><p class="text-xs text-gray-500 mt-0.5">현대 쏘나타 문의 · 1시간 전</p></li>
+        <li class="px-4 py-3 border-b border-gray-100 hover:bg-gray-50"><p class="text-sm font-medium text-gray-900">관심 차량 가격이 변경되었어요</p><p class="text-xs text-gray-500 mt-0.5">기아 K5 · 3시간 전</p></li>
+        <li class="px-4 py-3 hover:bg-gray-50"><p class="text-sm font-medium text-gray-900">새로운 매물이 등록되었어요</p><p class="text-xs text-gray-500 mt-0.5">찜한 조건과 유사 · 어제</p></li>
+      </ul>
+      <div class="px-4 py-2 border-t border-gray-200 bg-gray-50"><a href="#" class="text-sm text-blue-600 hover:text-blue-700 font-medium">알림 전체 보기</a></div>
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- 상단 헤더 영역 -->
+  <!-- ============================================ -->
+  <section class="bg-white border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-6 py-8">
+      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+        <div>
+          <h1 class="text-2xl font-bold text-gray-900">스페셜오퍼</h1>
+          <p class="mt-2 text-sm text-gray-500">
+            원하는 차량 조건을 공고하고, 셀러들의 제안을 비교·선택하는 역경매 방식의 거래입니다.
+          </p>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-3">
+          <a href="./special-offer-create.html" class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 font-medium text-center">
+            스페셜 오퍼 생성
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="max-w-7xl mx-auto px-6 py-8 space-y-8">
+
+    <!-- ============================================ -->
+    <!-- (1) 스페셜 오퍼 현황 (최초 진입 시 메인) -->
+    <!-- ============================================ -->
+    <section id="status" class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+      <div class="flex items-end justify-between gap-4">
+        <div>
+          <h2 class="text-lg font-semibold text-gray-900">스페셜 오퍼 현황</h2>
+          <p class="mt-2 text-sm text-gray-500">내가 생성한 공고의 진행 상태와 입찰 현황을 확인합니다.</p>
+        </div>
+        <div class="hidden sm:flex items-center gap-2">
+          <select class="border border-gray-300 rounded-lg px-4 py-2 text-sm">
+            <option>최신 등록순</option>
+            <option>입찰 많은 순</option>
+            <option>마감 임박순</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- 상태 요약 (바이어 기준 상태값) -->
+      <div class="mt-6 grid grid-cols-2 md:grid-cols-6 gap-4">
+        <button type="button" data-status-filter="all" class="status-filter bg-blue-50 border border-blue-500 rounded-lg p-4 text-left cursor-pointer">
+          <p class="text-sm text-gray-500">전체</p>
+          <p class="mt-2 text-2xl font-bold text-blue-600">8</p>
+        </button>
+        <button type="button" data-status-filter="bidding" class="status-filter bg-gray-50 border border-gray-200 rounded-lg p-4 text-left cursor-pointer">
+          <p class="text-sm text-gray-500">입찰 중</p>
+          <p class="mt-2 text-2xl font-bold text-blue-600">2</p>
+        </button>
+        <button type="button" data-status-filter="contract" class="status-filter bg-gray-50 border border-gray-200 rounded-lg p-4 text-left cursor-pointer">
+          <p class="text-sm text-gray-500">계약 중</p>
+          <p class="mt-2 text-2xl font-bold text-indigo-600">1</p>
+        </button>
+        <button type="button" data-status-filter="closed" class="status-filter bg-gray-50 border border-gray-200 rounded-lg p-4 text-left cursor-pointer">
+          <p class="text-sm text-gray-500">입찰 마감</p>
+          <p class="mt-2 text-2xl font-bold text-yellow-600">3</p>
+        </button>
+        <button type="button" data-status-filter="draft" class="status-filter bg-gray-50 border border-gray-200 rounded-lg p-4 text-left cursor-pointer">
+          <p class="text-sm text-gray-500">임시 저장</p>
+          <p class="mt-2 text-2xl font-bold text-gray-900">1</p>
+        </button>
+        <button type="button" data-status-filter="cancelled" class="status-filter bg-gray-50 border border-gray-200 rounded-lg p-4 text-left cursor-pointer">
+          <p class="text-sm text-gray-500">오퍼 취소</p>
+          <p class="mt-2 text-2xl font-bold text-red-600">1</p>
+        </button>
+      </div>
+
+      <!-- 공고 리스트 -->
+      <div class="mt-6 space-y-3">
+        <article class="offer-row bg-white border border-gray-200 rounded-lg p-4 hover:shadow-sm transition-shadow" data-status="bidding">
+          <div class="flex gap-4">
+            <div class="shrink-0 w-24 h-24 rounded-lg bg-gray-200 overflow-hidden flex items-center justify-center text-gray-400 text-xs">썸네일</div>
+            <div class="flex-1 min-w-0">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <p class="text-xs text-gray-500">SO-2026-001</p>
+                <span class="text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded-full shrink-0">입찰 중</span>
+              </div>
+              <p class="mt-1 text-sm font-semibold text-gray-900">현대 · 투싼 · NX4 1.6T 프리미엄</p>
+              <p class="mt-1 text-sm text-gray-500">연식 2021~2023 · 최대 5만 km · 필요 10대</p>
+              <p class="mt-2 text-xs text-gray-500">입찰 4건 · 등록 2026-03-01 · 마감까지 1일 6시간</p>
+            </div>
+            <div class="shrink-0 flex flex-col sm:flex-row gap-2 self-center">
+              <a href="./special-offer-bids.html?id=SO-2026-001" class="border border-gray-300 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-50 font-medium text-sm text-center">입찰 보기</a>
+              <button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 font-medium text-sm">입찰 즉시 마감</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="offer-row bg-white border border-gray-200 rounded-lg p-4 hover:shadow-sm transition-shadow" data-status="contract">
+          <div class="flex gap-4">
+            <div class="shrink-0 w-24 h-24 rounded-lg bg-gray-200 overflow-hidden flex items-center justify-center text-gray-400 text-xs">썸네일</div>
+            <div class="flex-1 min-w-0">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <p class="text-xs text-gray-500">SO-2026-002</p>
+                <span class="text-xs bg-indigo-100 text-indigo-700 px-2 py-1 rounded-full shrink-0">계약 중</span>
+              </div>
+              <p class="mt-1 text-sm font-semibold text-gray-900">기아 · K5 · DL3 2.0 시그니처</p>
+              <p class="mt-1 text-sm text-gray-500">연식 2020~2022 · 최대 8만 km · 필요 5대</p>
+              <p class="mt-2 text-xs text-gray-500">입찰 7건 · 등록 2026-02-28 · 마감까지 9시간</p>
+            </div>
+            <div class="shrink-0 flex flex-col sm:flex-row gap-2 self-center">
+              <a href="./special-offer-bids.html?id=SO-2026-002" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 font-medium text-sm text-center">입찰 보기</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="offer-row bg-white border border-gray-200 rounded-lg p-4 hover:shadow-sm transition-shadow" data-status="closed">
+          <div class="flex gap-4">
+            <div class="shrink-0 w-24 h-24 rounded-lg bg-gray-200 overflow-hidden flex items-center justify-center text-gray-400 text-xs">썸네일</div>
+            <div class="flex-1 min-w-0">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <p class="text-xs text-gray-500">SO-2026-003</p>
+                <span class="text-xs bg-yellow-100 text-yellow-700 px-2 py-1 rounded-full shrink-0">입찰 마감</span>
+              </div>
+              <p class="mt-1 text-sm font-semibold text-gray-900">현대 · 쏘나타 · DN8 2.0 시그니처</p>
+              <p class="mt-1 text-sm text-gray-500">연식 2019~2021 · 최대 10만 km · 필요 3대</p>
+              <p class="mt-2 text-xs text-gray-500">입찰 0건 · 등록 2026-02-20 · 마감 2026-03-05</p>
+            </div>
+            <div class="shrink-0 flex flex-col sm:flex-row gap-2 self-center">
+              <a href="./special-offer-bids.html?id=SO-2026-003" class="border border-gray-300 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-50 font-medium text-sm text-center">입찰 보기</a>
+              <button class="border border-gray-300 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-50 font-medium text-sm">오퍼 복사</button>
+              <button class="border border-red-500 text-red-600 px-4 py-2 rounded-lg hover:bg-red-50 font-medium text-sm">오퍼 삭제</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- 페이지네이션 -->
+      <div class="mt-8 flex items-center justify-center space-x-2">
+        <button class="px-4 py-2 border border-gray-300 rounded-lg text-gray-500 hover:bg-gray-50">← 이전</button>
+        <button class="px-4 py-2 bg-blue-600 text-white rounded-lg">1</button>
+        <button class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50">2</button>
+        <button class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50">3</button>
+        <button class="px-4 py-2 border border-gray-300 rounded-lg text-gray-500 hover:bg-gray-50">다음 →</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================ -->
+  <!-- 푸터 -->
+  <!-- ============================================ -->
+  <footer class="bg-gray-800 text-gray-400 mt-16">
+    <div class="max-w-7xl mx-auto px-6 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div>
+          <h4 class="text-white font-semibold mb-4">서비스 정보</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#" class="hover:text-white">회사 소개</a></li>
+            <li><a href="#" class="hover:text-white">서비스 안내</a></li>
+            <li><a href="#" class="hover:text-white">자주 하는 질문</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-white font-semibold mb-4">이용약관</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#" class="hover:text-white">개인정보처리방침</a></li>
+            <li><a href="#" class="hover:text-white">서비스 이용약관</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-white font-semibold mb-4">고객센터</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#" class="hover:text-white">1:1 문의</a></li>
+            <li><a href="#" class="hover:text-white">공지사항</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-white font-semibold text-xl mb-4">🌶️ 후추</h4>
+          <p class="text-sm">
+            B2B 중고차 수출 플랫폼<br>
+            신뢰할 수 있는 글로벌 거래
+          </p>
+        </div>
+      </div>
+      <div class="border-t border-gray-700 mt-8 pt-8 text-sm text-center">
+        © 2025 whochoo. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // 상태 요약 박스 클릭 시 해당 상태만 목록에 보이도록 필터링
+    const statusButtons = document.querySelectorAll('.status-filter');
+    const offerRows = document.querySelectorAll('.offer-row');
+
+    function applyStatusFilter(targetStatus) {
+      offerRows.forEach((row) => {
+        const rowStatus = row.getAttribute('data-status');
+        const match = targetStatus === 'all' || targetStatus === rowStatus;
+        row.classList.toggle('hidden', !match);
+      });
+    }
+
+    function highlightCards(targetStatus) {
+      statusButtons.forEach((b) => {
+        const s = b.getAttribute('data-status-filter');
+        if (s === targetStatus) {
+          b.classList.remove('border-gray-200', 'bg-gray-50');
+          b.classList.add('border-blue-500', 'bg-blue-50');
+        } else {
+          b.classList.remove('border-blue-500', 'bg-blue-50');
+          b.classList.add('border-gray-200', 'bg-gray-50');
+        }
+      });
+    }
+
+    statusButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetStatus = btn.getAttribute('data-status-filter');
+        highlightCards(targetStatus);
+        applyStatusFilter(targetStatus);
+      });
+    });
+  </script>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = 'whochoo_buyer_logged_in';
+      var btnLogin = document.getElementById('btn-login');
+      var headerLoggedIn = document.getElementById('header-logged-in');
+      var btnNotification = document.getElementById('btn-notification');
+      var overlay = document.getElementById('notification-overlay');
+      var overlayBackdrop = document.getElementById('notification-overlay-backdrop');
+      var btnClose = document.getElementById('notification-close');
+      function isLoggedIn() { return localStorage.getItem(STORAGE_KEY) === '1'; }
+      function setLoggedIn(value) {
+        if (value) {
+          localStorage.setItem(STORAGE_KEY, '1');
+          if (btnLogin) btnLogin.classList.add('hidden');
+          if (headerLoggedIn) { headerLoggedIn.classList.remove('hidden'); headerLoggedIn.classList.add('flex'); }
+        } else {
+          localStorage.removeItem(STORAGE_KEY);
+          if (btnLogin) btnLogin.classList.remove('hidden');
+          if (headerLoggedIn) { headerLoggedIn.classList.add('hidden'); headerLoggedIn.classList.remove('flex'); }
+        }
+      }
+      function showNotificationPanel() { if (overlay) { overlay.classList.remove('hidden'); overlay.setAttribute('aria-hidden', 'false'); } }
+      function hideNotificationPanel() { if (overlay) { overlay.classList.add('hidden'); overlay.setAttribute('aria-hidden', 'true'); } }
+      if (btnLogin) btnLogin.addEventListener('click', function (e) { e.preventDefault(); setLoggedIn(true); });
+      if (btnNotification) btnNotification.addEventListener('click', showNotificationPanel);
+      if (overlayBackdrop) overlayBackdrop.addEventListener('click', hideNotificationPanel);
+      if (btnClose) btnClose.addEventListener('click', hideNotificationPanel);
+      if (isLoggedIn()) setLoggedIn(true);
+    })();
+  </script>
+
+</body>
+</html>
+

@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>1:1 문의 - 후추</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      /* 앱 와이어프레임을 위한 중앙 정렬 및 최대 너비 설정 */
+      body {
+        display: flex;
+        justify-content: center;
+        background-color: #f9fafb;
+      }
+      .app-container {
+        max-width: 448px;
+        width: 100%;
+        background-color: white;
+        min-height: 100vh;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50">
+    <div class="app-container">
+      <!-- 헤더 -->
+      <header class="bg-white border-b border-gray-200 sticky top-0 z-50">
+        <div class="px-4 py-4 flex items-center justify-between">
+          <div class="flex items-center space-x-3">
+            <button class="text-gray-600 hover:text-gray-900" aria-label="뒤로가기">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+              </svg>
+            </button>
+          <h1 class="text-xl font-bold text-gray-900" id="page-title">1:1 문의</h1>
+        </div>
+          <button
+            id="new-inquiry-btn"
+            class="text-sm text-blue-600 font-medium hover:text-blue-700"
+          >
+            문의하기
+          </button>
+        </div>
+      </header>
+
+      <!-- 문의 목록 페이지 -->
+      <main class="px-4 py-6 space-y-3" id="inquiry-list-page">
+        <!-- 문의 목록 -->
+        <section class="space-y-3">
+          <!-- 문의 카드 1 (진행중) -->
+          <article class="inquiry-item bg-white border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow cursor-pointer" data-inquiry-id="1">
+            <div class="flex items-start justify-between">
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center space-x-2 mb-2">
+                  <span class="text-xs bg-gray-100 text-gray-700 px-2 py-0.5 rounded-full">결제</span>
+                  <span class="text-xs bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full">진행중</span>
+                </div>
+                <h3 class="font-semibold text-gray-900 mb-1">결제 방법 문의</h3>
+                <p class="text-sm text-gray-500 line-clamp-2 mb-2">
+                  차량 구매 시 결제 방법에 대해 궁금합니다. 어떤 결제 수단을 사용할 수 있나요?
+                </p>
+                <p class="text-xs text-gray-400">2024.01.20</p>
+              </div>
+              <svg class="w-5 h-5 text-gray-400 flex-shrink-0 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+              </svg>
+            </div>
+          </article>
+
+          <!-- 문의 카드 2 (진행중) -->
+          <article class="inquiry-item bg-white border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow cursor-pointer" data-inquiry-id="2">
+            <div class="flex items-start justify-between">
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center space-x-2 mb-2">
+                  <span class="text-xs bg-gray-100 text-gray-700 px-2 py-0.5 rounded-full">배송</span>
+                  <span class="text-xs bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full">진행중</span>
+                </div>
+                <h3 class="font-semibold text-gray-900 mb-1">운송 기간 문의</h3>
+                <p class="text-sm text-gray-500 line-clamp-2 mb-2">
+                  차량 배송까지 얼마나 걸리나요? 배송 추적은 어떻게 할 수 있나요?
+                </p>
+                <p class="text-xs text-gray-400">2024.01.18</p>
+              </div>
+              <svg class="w-5 h-5 text-gray-400 flex-shrink-0 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+              </svg>
+            </div>
+          </article>
+
+          <!-- 문의 카드 3 (완료) -->
+          <article class="inquiry-item bg-white border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow cursor-pointer" data-inquiry-id="3">
+            <div class="flex items-start justify-between">
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center space-x-2 mb-2">
+                  <span class="text-xs bg-gray-100 text-gray-700 px-2 py-0.5 rounded-full">계정</span>
+                  <span class="text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded-full">완료</span>
+                </div>
+                <h3 class="font-semibold text-gray-900 mb-1">회원가입 문의</h3>
+                <p class="text-sm text-gray-500 line-clamp-2 mb-2">
+                  회원가입 시 필요한 서류가 무엇인가요?
+                </p>
+                <p class="text-xs text-gray-400">2024.01.15</p>
+              </div>
+              <svg class="w-5 h-5 text-gray-400 flex-shrink-0 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+              </svg>
+            </div>
+          </article>
+
+          <!-- 문의 카드 4 (완료) -->
+          <article class="inquiry-item bg-white border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow cursor-pointer" data-inquiry-id="4">
+            <div class="flex items-start justify-between">
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center space-x-2 mb-2">
+                  <span class="text-xs bg-gray-100 text-gray-700 px-2 py-0.5 rounded-full">계약</span>
+                  <span class="text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded-full">완료</span>
+                </div>
+                <h3 class="font-semibold text-gray-900 mb-1">계약서 작성 방법</h3>
+                <p class="text-sm text-gray-500 line-clamp-2 mb-2">
+                  전자계약서 작성 방법을 알려주세요.
+                </p>
+                <p class="text-xs text-gray-400">2024.01.10</p>
+              </div>
+              <svg class="w-5 h-5 text-gray-400 flex-shrink-0 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+              </svg>
+            </div>
+          </article>
+
+          <!-- 문의 카드 5 (완료) -->
+          <article class="inquiry-item bg-white border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow cursor-pointer" data-inquiry-id="5">
+            <div class="flex items-start justify-between">
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center space-x-2 mb-2">
+                  <span class="text-xs bg-gray-100 text-gray-700 px-2 py-0.5 rounded-full">계정</span>
+                  <span class="text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded-full">완료</span>
+                </div>
+                <h3 class="font-semibold text-gray-900 mb-1">언어 설정 문의</h3>
+                <p class="text-sm text-gray-500 line-clamp-2 mb-2">
+                  앱 언어를 변경하고 싶은데 어떻게 하나요?
+                </p>
+                <p class="text-xs text-gray-400">2024.01.05</p>
+              </div>
+              <svg class="w-5 h-5 text-gray-400 flex-shrink-0 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+              </svg>
+            </div>
+          </article>
+        </section>
+
+        <!-- 빈 상태 -->
+        <div class="bg-white border border-dashed border-gray-300 rounded-lg p-8 text-center hidden" id="empty-state">
+          <svg class="w-16 h-16 text-gray-400 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+          </svg>
+          <p class="text-sm text-gray-500 mb-2">등록한 문의가 없습니다</p>
+          <button class="mt-4 text-sm text-blue-600 font-medium hover:text-blue-700">
+            문의하기
+          </button>
+        </div>
+      </main>
+
+      <!-- 문의 작성 페이지 -->
+      <main class="px-4 py-6 pb-24 space-y-6 hidden" id="inquiry-write-page">
+        <!-- 카테고리 선택 -->
+        <section>
+          <label for="inquiry-category" class="text-sm font-semibold text-gray-900 mb-2 block">카테고리</label>
+          <select
+            id="inquiry-category"
+            class="w-full border border-gray-300 rounded-lg px-4 py-2 text-base text-gray-900 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+          >
+            <option value="">카테고리를 선택해주세요</option>
+            <option value="account">계정</option>
+            <option value="payment">결제</option>
+            <option value="delivery">배송</option>
+            <option value="contract">계약</option>
+            <option value="vehicle">차량</option>
+            <option value="other">기타</option>
+          </select>
+        </section>
+
+        <!-- 제목 입력 -->
+        <section>
+          <label for="inquiry-title" class="text-sm font-semibold text-gray-900 mb-2 block">제목</label>
+          <input
+            type="text"
+            id="inquiry-title"
+            class="w-full border border-gray-300 rounded-lg px-4 py-2 text-base text-gray-900 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            placeholder="문의 제목을 입력해주세요"
+            maxlength="100"
+          />
+        </section>
+
+        <!-- 내용 입력 -->
+        <section>
+          <label for="inquiry-content" class="text-sm font-semibold text-gray-900 mb-2 block">내용</label>
+          <textarea
+            id="inquiry-content"
+            rows="8"
+            class="w-full border border-gray-300 rounded-lg px-4 py-2 text-base text-gray-900 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 resize-none"
+            placeholder="문의 내용을 입력해주세요"
+            maxlength="2000"
+          ></textarea>
+          <p class="text-xs text-gray-500 mt-1">
+            <span id="content-length">0</span>/2000자
+          </p>
+        </section>
+
+        <!-- 첨부파일 -->
+        <section>
+          <label class="text-sm font-semibold text-gray-900 mb-2 block">첨부파일</label>
+          <div class="space-y-2">
+            <!-- 파일 업로드 버튼 -->
+            <label for="file-upload" class="block">
+              <div class="border-2 border-dashed border-gray-300 rounded-lg p-4 text-center cursor-pointer hover:border-blue-400 hover:bg-blue-50 transition-colors">
+                <svg class="w-8 h-8 text-gray-400 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                </svg>
+                <p class="text-sm text-gray-600">파일을 선택하거나 드래그하여 업로드</p>
+                <p class="text-xs text-gray-500 mt-1">JPG, PNG, PDF 파일 (최대 10MB, 5개까지)</p>
+              </div>
+              <input type="file" id="file-upload" multiple accept="image/*,.pdf" class="hidden" />
+            </label>
+
+            <!-- 첨부된 파일 목록 -->
+            <div id="file-list" class="space-y-2"></div>
+          </div>
+        </section>
+      </main>
+
+      <!-- 하단 고정 버튼 (문의 작성 페이지) -->
+      <div class="fixed bottom-0 left-1/2 transform -translate-x-1/2 w-full max-w-[448px] bg-white border-t border-gray-200 px-4 py-4 hidden" id="submit-bar">
+        <button
+          id="submit-inquiry-btn"
+          class="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700"
+        >
+          문의 등록
+        </button>
+      </div>
+    </div>
+
+    <script>
+      const inquiryListPage = document.getElementById('inquiry-list-page');
+      const inquiryWritePage = document.getElementById('inquiry-write-page');
+      const submitBar = document.getElementById('submit-bar');
+      const pageTitle = document.getElementById('page-title');
+      const backButton = document.querySelector('header button[aria-label="뒤로가기"]');
+      const newInquiryBtn = document.getElementById('new-inquiry-btn');
+      const originalTitle = pageTitle.textContent;
+
+      // 문의하기 버튼 클릭 시 작성 페이지로 이동
+      newInquiryBtn?.addEventListener('click', () => {
+        inquiryListPage.classList.add('hidden');
+        inquiryWritePage.classList.remove('hidden');
+        submitBar.classList.remove('hidden');
+        newInquiryBtn.classList.add('hidden');
+        pageTitle.textContent = '문의하기';
+      });
+
+      // 뒤로가기 버튼
+      backButton.addEventListener('click', () => {
+        if (!inquiryWritePage.classList.contains('hidden')) {
+          // 작성 페이지에서 목록으로
+          inquiryWritePage.classList.add('hidden');
+          inquiryListPage.classList.remove('hidden');
+          submitBar.classList.add('hidden');
+          newInquiryBtn.classList.remove('hidden');
+          pageTitle.textContent = originalTitle;
+          
+          // 입력 내용 초기화
+          document.getElementById('inquiry-category').value = '';
+          document.getElementById('inquiry-title').value = '';
+          document.getElementById('inquiry-content').value = '';
+          document.getElementById('content-length').textContent = '0';
+          document.getElementById('file-list').innerHTML = '';
+          document.getElementById('file-upload').value = '';
+        }
+      });
+
+      // 내용 글자 수 카운터
+      const contentTextarea = document.getElementById('inquiry-content');
+      const contentLength = document.getElementById('content-length');
+      
+      contentTextarea?.addEventListener('input', (e) => {
+        contentLength.textContent = e.target.value.length;
+      });
+
+      // 파일 업로드
+      const fileUpload = document.getElementById('file-upload');
+      const fileList = document.getElementById('file-list');
+      const uploadedFiles = [];
+
+      fileUpload?.addEventListener('change', (e) => {
+        const files = Array.from(e.target.files);
+        
+        if (uploadedFiles.length + files.length > 5) {
+          alert('최대 5개까지 첨부할 수 있습니다.');
+          return;
+        }
+
+        files.forEach((file) => {
+          if (file.size > 10 * 1024 * 1024) {
+            alert(`${file.name} 파일은 10MB를 초과할 수 없습니다.`);
+            return;
+          }
+
+          uploadedFiles.push(file);
+          
+          const fileItem = document.createElement('div');
+          fileItem.className = 'bg-gray-50 border border-gray-200 rounded-lg p-3 flex items-center justify-between';
+          fileItem.innerHTML = `
+            <div class="flex items-center space-x-2 flex-1 min-w-0">
+              <svg class="w-5 h-5 text-gray-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+              </svg>
+              <span class="text-sm text-gray-900 truncate">${file.name}</span>
+              <span class="text-xs text-gray-500">${(file.size / 1024 / 1024).toFixed(2)}MB</span>
+            </div>
+            <button class="remove-file-btn text-gray-400 hover:text-red-600 ml-2" data-file-name="${file.name}">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+              </svg>
+            </button>
+          `;
+
+          // 파일 제거 버튼
+          fileItem.querySelector('.remove-file-btn').addEventListener('click', () => {
+            const fileName = fileItem.querySelector('.remove-file-btn').dataset.fileName;
+            const index = uploadedFiles.findIndex(f => f.name === fileName);
+            if (index > -1) {
+              uploadedFiles.splice(index, 1);
+            }
+            fileItem.remove();
+          });
+
+          fileList.appendChild(fileItem);
+        });
+      });
+
+      // 문의 등록 버튼
+      const submitInquiryBtn = document.getElementById('submit-inquiry-btn');
+      submitInquiryBtn?.addEventListener('click', () => {
+        const category = document.getElementById('inquiry-category').value;
+        const title = document.getElementById('inquiry-title').value.trim();
+        const content = document.getElementById('inquiry-content').value.trim();
+
+        if (!category) {
+          alert('카테고리를 선택해주세요.');
+          return;
+        }
+
+        if (!title) {
+          alert('제목을 입력해주세요.');
+          return;
+        }
+
+        if (!content) {
+          alert('내용을 입력해주세요.');
+          return;
+        }
+
+        if (content.length < 10) {
+          alert('내용을 10자 이상 입력해주세요.');
+          return;
+        }
+
+        if (confirm('문의를 등록하시겠습니까?')) {
+          alert('문의가 등록되었습니다.');
+          // 실제 구현 시에는 API 호출 후 목록으로 이동
+          backButton.click();
+        }
+      });
+
+      // 문의 카드 클릭 시 상세 페이지로 이동
+      document.querySelectorAll('.inquiry-item').forEach((item) => {
+        item.addEventListener('click', () => {
+          const inquiryId = item.dataset.inquiryId;
+          const title = item.querySelector('h3').textContent;
+          
+          // 실제 구현 시에는 상세 페이지로 이동
+          alert(`문의 상세 페이지로 이동합니다.\n제목: ${title}\nID: ${inquiryId}`);
+        });
+      });
+    </script>
+  </body>
+</html>
+

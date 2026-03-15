@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>알림 수신 설정 - 후추</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      /* 앱 와이어프레임을 위한 중앙 정렬 및 최대 너비 설정 */
+      body {
+        display: flex;
+        justify-content: center;
+        background-color: #f9fafb;
+      }
+      .app-container {
+        max-width: 448px;
+        width: 100%;
+        background-color: white;
+        min-height: 100vh;
+      }
+      /* 토글 스위치 스타일 */
+      .toggle-switch {
+        position: relative;
+        display: inline-block;
+        width: 44px;
+        height: 24px;
+      }
+      .toggle-switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
+      .toggle-slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #d1d5db;
+        transition: 0.3s;
+        border-radius: 24px;
+      }
+      .toggle-slider:before {
+        position: absolute;
+        content: "";
+        height: 18px;
+        width: 18px;
+        left: 3px;
+        bottom: 3px;
+        background-color: white;
+        transition: 0.3s;
+        border-radius: 50%;
+      }
+      input:checked + .toggle-slider {
+        background-color: #2563eb;
+      }
+      input:checked + .toggle-slider:before {
+        transform: translateX(20px);
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50">
+    <div class="app-container">
+      <!-- 헤더 -->
+      <header class="bg-white border-b border-gray-200 sticky top-0 z-50">
+        <div class="px-4 py-4 flex items-center">
+          <button class="mr-3 text-gray-600 hover:text-gray-900" aria-label="뒤로가기">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+            </svg>
+          </button>
+          <h1 class="text-xl font-bold text-gray-900">알림 수신 설정</h1>
+        </div>
+      </header>
+
+      <main class="px-4 py-6 space-y-6">
+        <!-- 전체 알림 -->
+        <section>
+          <div class="bg-white rounded-lg border border-gray-200 p-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 class="text-base font-semibold text-gray-900">전체 알림</h2>
+                <p class="text-xs text-gray-500 mt-1">모든 알림 수신을 한번에 끄거나 켤 수 있습니다.</p>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" id="all-notifications" checked />
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- 공지사항 알림 -->
+        <section>
+          <h2 class="text-sm font-semibold text-gray-900 mb-3 px-1">공지사항 알림</h2>
+          <div class="bg-white rounded-lg border border-gray-200 divide-y divide-gray-200">
+            <div class="p-4 flex items-center justify-between">
+              <div class="flex-1">
+                <h3 class="text-sm font-semibold text-gray-900">공지사항 알림</h3>
+                <p class="text-xs text-gray-500 mt-1">서비스 공지 및 업데이트 알림</p>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" class="notification-item" checked />
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- 문의 알림 -->
+        <section>
+          <h2 class="text-sm font-semibold text-gray-900 mb-3 px-1">문의 알림</h2>
+          <div class="bg-white rounded-lg border border-gray-200 divide-y divide-gray-200">
+            <div class="p-4 flex items-center justify-between">
+              <div class="flex-1">
+                <h3 class="text-sm font-semibold text-gray-900">문의 알림</h3>
+                <p class="text-xs text-gray-500 mt-1">차량 문의에 대한 셀러 응답 및 협상 메시지 알림</p>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" class="notification-item" checked />
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- 차량 키워드 알림 -->
+        <section>
+          <h2 class="text-sm font-semibold text-gray-900 mb-3 px-1">차량 키워드 알림</h2>
+          <div class="bg-white rounded-lg border border-gray-200 divide-y divide-gray-200">
+            <div class="p-4 flex items-center justify-between">
+              <div class="flex-1">
+                <h3 class="text-sm font-semibold text-gray-900">차량 키워드 알림</h3>
+                <p class="text-xs text-gray-500 mt-1">관심 키워드에 맞는 새로운 차량 등록 알림</p>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" class="notification-item" />
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- 입찰 제안 알림 -->
+        <section>
+          <h2 class="text-sm font-semibold text-gray-900 mb-3 px-1">입찰 제안 알림</h2>
+          <div class="bg-white rounded-lg border border-gray-200 divide-y divide-gray-200">
+            <div class="p-4 flex items-center justify-between">
+              <div class="flex-1">
+                <h3 class="text-sm font-semibold text-gray-900">입찰 제안 알림</h3>
+                <p class="text-xs text-gray-500 mt-1">Special Offer 공고에 새로운 입찰 제안이 도착했을 때</p>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" class="notification-item" checked />
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- 계약 관련 알림 -->
+        <section>
+          <h2 class="text-sm font-semibold text-gray-900 mb-3 px-1">계약 관련 알림</h2>
+          <div class="bg-white rounded-lg border border-gray-200 divide-y divide-gray-200">
+            <div class="p-4 flex items-center justify-between">
+              <div class="flex-1">
+                <h3 class="text-sm font-semibold text-gray-900">계약 관련 알림</h3>
+                <p class="text-xs text-gray-500 mt-1">계약 진행, 운송, 거래 완료 등 계약 전 과정 알림</p>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" class="notification-item" checked />
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- 마케팅 알림 -->
+        <section>
+          <h2 class="text-sm font-semibold text-gray-900 mb-3 px-1">마케팅 알림</h2>
+          <div class="bg-white rounded-lg border border-gray-200 divide-y divide-gray-200">
+            <div class="p-4 flex items-center justify-between">
+              <div class="flex-1">
+                <h3 class="text-sm font-semibold text-gray-900">마케팅 알림</h3>
+                <p class="text-xs text-gray-500 mt-1">이벤트, 프로모션, 할인 혜택 등 마케팅 정보 알림</p>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" class="notification-item" />
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      // 전체 알림 토글
+      const allNotificationsToggle = document.getElementById('all-notifications');
+      const allNotificationToggles = document.querySelectorAll('.notification-item');
+
+      // 전체 알림 토글 시 모든 알림 on/off
+      allNotificationsToggle.addEventListener('change', (e) => {
+        const isChecked = e.target.checked;
+        allNotificationToggles.forEach((toggle) => {
+          toggle.checked = isChecked;
+        });
+      });
+
+      // 개별 알림 토글 시 전체 알림 상태 업데이트
+      allNotificationToggles.forEach((toggle) => {
+        toggle.addEventListener('change', () => {
+          const allChecked = Array.from(allNotificationToggles).every((t) => t.checked);
+          allNotificationsToggle.checked = allChecked;
+        });
+      });
+
+      // 실제 구현 시에는 각 토글 변경 시 API 호출로 설정 저장
+      allNotificationToggles.forEach((toggle) => {
+        toggle.addEventListener('change', () => {
+          console.log('알림 설정 변경:', toggle.closest('div').querySelector('h3').textContent, toggle.checked);
+          // API 호출 로직
+        });
+      });
+    </script>
+  </body>
+</html>
+

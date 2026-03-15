@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>페이지명 - 후추</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-gray-50">
+
+  <!-- ============================================ -->
+  <!-- 헤더 -->
+  <!-- ============================================ -->
+  <header class="bg-white border-b border-gray-200 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 py-4">
+      <div class="flex items-center justify-between">
+        <!-- 로고 -->
+        <a href="/" class="text-2xl font-bold text-blue-600">후추</a>
+        
+        <!-- 네비게이션 -->
+        <nav class="hidden md:flex items-center space-x-8">
+          <a href="#" class="text-gray-600 hover:text-gray-900">차량 검색</a>
+          <a href="#" class="text-gray-600 hover:text-gray-900">스페셜 오퍼</a>
+          <a href="#" class="text-gray-600 hover:text-gray-900">내 거래</a>
+        </nav>
+        
+        <!-- 사용자 메뉴 -->
+        <div class="flex items-center space-x-4">
+          <button class="text-gray-500 hover:text-gray-700 text-xl">♡</button>
+          <button class="text-gray-500 hover:text-gray-700 text-xl">🔔</button>
+          <button class="text-gray-500 hover:text-gray-700 text-xl">👤</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================ -->
+  <!-- 페이지 제목 영역 -->
+  <!-- ============================================ -->
+  <div class="bg-white border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-6 py-6">
+      <h1 class="text-2xl font-bold text-gray-900">페이지 제목</h1>
+      <p class="mt-1 text-sm text-gray-500">페이지에 대한 간단한 설명을 여기에 작성합니다.</p>
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- 메인 콘텐츠 -->
+  <!-- ============================================ -->
+  <main class="max-w-7xl mx-auto px-6 py-8">
+    
+    <!-- 검색/필터 영역 -->
+    <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-4 mb-6">
+      <div class="flex items-center space-x-4">
+        <input 
+          type="text" 
+          placeholder="검색어를 입력하세요" 
+          class="flex-1 border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+        >
+        <button class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700">
+          검색
+        </button>
+        <button class="border border-gray-300 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-50">
+          필터
+        </button>
+      </div>
+    </div>
+
+    <!-- 콘텐츠 그리드 -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      
+      <!-- 카드 1 -->
+      <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-shadow cursor-pointer">
+        <!-- 카드 이미지 영역 -->
+        <div class="aspect-video bg-gray-100 flex items-center justify-center">
+          <span class="text-gray-400">이미지</span>
+        </div>
+        <!-- 카드 내용 -->
+        <div class="p-4">
+          <h3 class="font-semibold text-gray-900">항목 제목</h3>
+          <p class="text-sm text-gray-500 mt-1">항목 설명</p>
+          <!-- 카드 액션 -->
+          <div class="mt-4 flex items-center justify-between">
+            <span class="text-lg font-bold text-blue-600">₩1,500만</span>
+            <button class="text-gray-400 hover:text-red-500">♡</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 카드 2 -->
+      <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-shadow cursor-pointer">
+        <div class="aspect-video bg-gray-100 flex items-center justify-center">
+          <span class="text-gray-400">이미지</span>
+        </div>
+        <div class="p-4">
+          <h3 class="font-semibold text-gray-900">항목 제목</h3>
+          <p class="text-sm text-gray-500 mt-1">항목 설명</p>
+          <div class="mt-4 flex items-center justify-between">
+            <span class="text-lg font-bold text-blue-600">₩2,000만</span>
+            <button class="text-gray-400 hover:text-red-500">♡</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 카드 3 -->
+      <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-shadow cursor-pointer">
+        <div class="aspect-video bg-gray-100 flex items-center justify-center">
+          <span class="text-gray-400">이미지</span>
+        </div>
+        <div class="p-4">
+          <h3 class="font-semibold text-gray-900">항목 제목</h3>
+          <p class="text-sm text-gray-500 mt-1">항목 설명</p>
+          <div class="mt-4 flex items-center justify-between">
+            <span class="text-lg font-bold text-blue-600">₩1,800만</span>
+            <button class="text-gray-400 hover:text-red-500">♡</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 빈 상태 (데이터 없을 때 - 필요시 주석 해제) -->
+    <!--
+    <div class="text-center py-12">
+      <div class="text-gray-400 text-5xl mb-4">📭</div>
+      <h3 class="text-lg font-medium text-gray-900">결과가 없습니다</h3>
+      <p class="text-gray-500 mt-1">다른 검색어로 시도해보세요.</p>
+    </div>
+    -->
+
+    <!-- 페이지네이션 -->
+    <div class="mt-8 flex items-center justify-center space-x-2">
+      <button class="px-4 py-2 border border-gray-300 rounded-lg text-gray-500 hover:bg-gray-50">
+        이전
+      </button>
+      <button class="px-4 py-2 bg-blue-600 text-white rounded-lg">1</button>
+      <button class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50">2</button>
+      <button class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50">3</button>
+      <button class="px-4 py-2 border border-gray-300 rounded-lg text-gray-500 hover:bg-gray-50">
+        다음
+      </button>
+    </div>
+  </main>
+
+  <!-- ============================================ -->
+  <!-- 푸터 -->
+  <!-- ============================================ -->
+  <footer class="bg-gray-800 text-gray-400 mt-12">
+    <div class="max-w-7xl mx-auto px-6 py-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div>
+          <h4 class="text-white font-semibold mb-4">서비스 정보</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#" class="hover:text-white">회사 소개</a></li>
+            <li><a href="#" class="hover:text-white">서비스 안내</a></li>
+            <li><a href="#" class="hover:text-white">자주 하는 질문</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-white font-semibold mb-4">이용약관</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#" class="hover:text-white">개인정보처리방침</a></li>
+            <li><a href="#" class="hover:text-white">서비스 이용약관</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-white font-semibold mb-4">고객센터</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#" class="hover:text-white">1:1 문의</a></li>
+            <li><a href="#" class="hover:text-white">공지사항</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-white font-semibold text-xl mb-4">🌶️ 후추</h4>
+          <p class="text-sm">
+            B2B 중고차 수출 플랫폼<br>
+            신뢰할 수 있는 글로벌 거래
+          </p>
+        </div>
+      </div>
+      <div class="border-t border-gray-700 mt-8 pt-8 text-sm text-center">
+        © 2025 whochoo. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

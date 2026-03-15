@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FAQ - 후추</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      /* 앱 와이어프레임을 위한 중앙 정렬 및 최대 너비 설정 */
+      body {
+        display: flex;
+        justify-content: center;
+        background-color: #f9fafb;
+      }
+      .app-container {
+        max-width: 448px;
+        width: 100%;
+        background-color: white;
+        min-height: 100vh;
+      }
+      .faq-item {
+        transition: all 0.3s ease;
+      }
+      .faq-answer {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+      }
+      .faq-item.active .faq-answer {
+        max-height: 1000px;
+      }
+      .faq-item.active .faq-icon {
+        transform: rotate(180deg);
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50">
+    <div class="app-container">
+      <!-- 헤더 -->
+      <header class="bg-white border-b border-gray-200 sticky top-0 z-50">
+        <div class="px-4 py-4 flex items-center">
+          <button class="mr-3 text-gray-600 hover:text-gray-900" aria-label="뒤로가기">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+            </svg>
+          </button>
+          <h1 class="text-xl font-bold text-gray-900">FAQ</h1>
+        </div>
+      </header>
+
+      <main class="px-4 py-6 space-y-6">
+        <!-- 검색 -->
+        <section>
+          <div class="relative">
+            <input
+              type="text"
+              id="faq-search"
+              class="w-full border border-gray-300 rounded-lg px-4 py-2 pl-10 text-base text-gray-900 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              placeholder="질문을 검색해주세요"
+            />
+            <svg class="w-5 h-5 text-gray-400 absolute left-3 top-1/2 transform -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+            </svg>
+          </div>
+        </section>
+
+        <!-- 구매 관련 FAQ -->
+        <section>
+          <h2 class="text-sm font-semibold text-gray-900 mb-3 px-1">구매 관련</h2>
+          <div class="bg-white rounded-lg border border-gray-200 divide-y divide-gray-200">
+            <!-- FAQ 1 -->
+            <div class="faq-item p-4">
+              <button class="w-full flex items-center justify-between text-left" onclick="toggleFaq(this)">
+                <span class="font-semibold text-gray-900 pr-4">차량을 어떻게 검색하나요?</span>
+                <svg class="faq-icon w-5 h-5 text-gray-400 flex-shrink-0 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </button>
+              <div class="faq-answer mt-3">
+                <p class="text-sm text-gray-700 leading-relaxed">
+                  홈 화면의 검색창에서 차량명, 브랜드명을 입력하거나 필터를 사용하여 원하는 조건의 차량을 검색할 수 있습니다. Special Offer를 통해 원하는 조건을 공고하고 셀러들의 제안을 받을 수도 있습니다.
+                </p>
+              </div>
+            </div>
+
+            <!-- FAQ 2 -->
+            <div class="faq-item p-4">
+              <button class="w-full flex items-center justify-between text-left" onclick="toggleFaq(this)">
+                <span class="font-semibold text-gray-900 pr-4">Direct Offer와 Special Offer의 차이는 무엇인가요?</span>
+                <svg class="faq-icon w-5 h-5 text-gray-400 flex-shrink-0 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </button>
+              <div class="faq-answer mt-3">
+                <p class="text-sm text-gray-700 leading-relaxed">
+                  Direct Offer는 이미 등록된 차량에 직접 문의하는 방식이고, Special Offer는 원하는 조건을 공고하여 여러 셀러들이 입찰하는 역경매 방식입니다. 대량 구매나 특정 조건의 차량을 찾을 때는 Special Offer를 활용하시면 좋습니다.
+                </p>
+              </div>
+            </div>
+
+            <!-- FAQ 3 -->
+            <div class="faq-item p-4">
+              <button class="w-full flex items-center justify-between text-left" onclick="toggleFaq(this)">
+                <span class="font-semibold text-gray-900 pr-4">차량 정보는 어디서 확인하나요?</span>
+                <svg class="faq-icon w-5 h-5 text-gray-400 flex-shrink-0 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </button>
+              <div class="faq-answer mt-3">
+                <p class="text-sm text-gray-700 leading-relaxed">
+                  차량 상세 페이지에서 차량의 모든 정보를 확인할 수 있습니다. 사진, 스펙, 주행거리, 사고이력, 셀러 정보 등을 확인할 수 있으며, 추가 질문이 있으시면 셀러와 실시간 채팅으로 문의하실 수 있습니다.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 결제 관련 FAQ -->
+        <section>
+          <h2 class="text-sm font-semibold text-gray-900 mb-3 px-1">결제 관련</h2>
+          <div class="bg-white rounded-lg border border-gray-200 divide-y divide-gray-200">
+            <!-- FAQ 1 -->
+            <div class="faq-item p-4">
+              <button class="w-full flex items-center justify-between text-left" onclick="toggleFaq(this)">
+                <span class="font-semibold text-gray-900 pr-4">어떤 결제 방법을 사용할 수 있나요?</span>
+                <svg class="faq-icon w-5 h-5 text-gray-400 flex-shrink-0 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </button>
+              <div class="faq-answer mt-3">
+                <p class="text-sm text-gray-700 leading-relaxed">
+                  신용카드, 계좌이체, 전자지갑 등 다양한 결제 수단을 지원합니다. 또한 에스크로 서비스를 통해 안전하게 거래할 수 있습니다. 구체적인 결제 방법은 협상 단계에서 셀러와 상의하여 결정할 수 있습니다.
+                </p>
+              </div>
+            </div>
+
+            <!-- FAQ 2 -->
+            <div class="faq-item p-4">
+              <button class="w-full flex items-center justify-between text-left" onclick="toggleFaq(this)">
+                <span class="font-semibold text-gray-900 pr-4">환불은 어떻게 하나요?</span>
+                <svg class="faq-icon w-5 h-5 text-gray-400 flex-shrink-0 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </button>
+              <div class="faq-answer mt-3">
+                <p class="text-sm text-gray-700 leading-relaxed">
+                  환불 정책은 계약서에 명시된 조건에 따라 진행됩니다. 계약 전 셀러와 환불 조건을 명확히 협의하시기 바랍니다. 문제가 발생한 경우 고객지원팀으로 문의해주세요.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 배송 관련 FAQ -->
+        <section>
+          <h2 class="text-sm font-semibold text-gray-900 mb-3 px-1">배송 관련</h2>
+          <div class="bg-white rounded-lg border border-gray-200 divide-y divide-gray-200">
+            <!-- FAQ 1 -->
+            <div class="faq-item p-4">
+              <button class="w-full flex items-center justify-between text-left" onclick="toggleFaq(this)">
+                <span class="font-semibold text-gray-900 pr-4">배송 기간은 얼마나 걸리나요?</span>
+                <svg class="faq-icon w-5 h-5 text-gray-400 flex-shrink-0 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </button>
+              <div class="faq-answer mt-3">
+                <p class="text-sm text-gray-700 leading-relaxed">
+                  배송 기간은 목적지 국가와 운송 방법에 따라 다릅니다. 일반적으로 해상 운송의 경우 2-4주, 항공 운송의 경우 1-2주 정도 소요됩니다. 정확한 배송 일정은 협상 단계에서 셀러와 확인하실 수 있습니다.
+                </p>
+              </div>
+            </div>
+
+            <!-- FAQ 2 -->
+            <div class="faq-item p-4">
+              <button class="w-full flex items-center justify-between text-left" onclick="toggleFaq(this)">
+                <span class="font-semibold text-gray-900 pr-4">배송 추적은 어떻게 하나요?</span>
+                <svg class="faq-icon w-5 h-5 text-gray-400 flex-shrink-0 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </button>
+              <div class="faq-answer mt-3">
+                <p class="text-sm text-gray-700 leading-relaxed">
+                  계약 완료 후 운송이 시작되면 앱에서 실시간으로 차량 위치를 추적할 수 있습니다. 운송 진행 상황과 예상 도착 시간을 확인할 수 있으며, 주요 이정표마다 알림을 받을 수 있습니다.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 계약 관련 FAQ -->
+        <section>
+          <h2 class="text-sm font-semibold text-gray-900 mb-3 px-1">계약 관련</h2>
+          <div class="bg-white rounded-lg border border-gray-200 divide-y divide-gray-200">
+            <!-- FAQ 1 -->
+            <div class="faq-item p-4">
+              <button class="w-full flex items-center justify-between text-left" onclick="toggleFaq(this)">
+                <span class="font-semibold text-gray-900 pr-4">전자계약서는 어떻게 작성하나요?</span>
+                <svg class="faq-icon w-5 h-5 text-gray-400 flex-shrink-0 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </button>
+              <div class="faq-answer mt-3">
+                <p class="text-sm text-gray-700 leading-relaxed">
+                  협상이 완료되면 시스템에서 자동으로 전자계약서가 생성됩니다. 계약서에는 가격, 운송 조건, 인도 기간 등이 포함되며, 양측이 전자서명을 완료하면 계약이 체결됩니다. 계약서는 다국어로 제공됩니다.
+                </p>
+              </div>
+            </div>
+
+            <!-- FAQ 2 -->
+            <div class="faq-item p-4">
+              <button class="w-full flex items-center justify-between text-left" onclick="toggleFaq(this)">
+                <span class="font-semibold text-gray-900 pr-4">계약서를 수정할 수 있나요?</span>
+                <svg class="faq-icon w-5 h-5 text-gray-400 flex-shrink-0 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </button>
+              <div class="faq-answer mt-3">
+                <p class="text-sm text-gray-700 leading-relaxed">
+                  서명 전까지는 계약서 내용을 수정할 수 있습니다. 서명 완료 후에는 양측 합의 하에 계약 수정이 가능하며, 수정된 계약서도 전자서명이 필요합니다.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 계정 관련 FAQ -->
+        <section>
+          <h2 class="text-sm font-semibold text-gray-900 mb-3 px-1">계정 관련</h2>
+          <div class="bg-white rounded-lg border border-gray-200 divide-y divide-gray-200">
+            <!-- FAQ 1 -->
+            <div class="faq-item p-4">
+              <button class="w-full flex items-center justify-between text-left" onclick="toggleFaq(this)">
+                <span class="font-semibold text-gray-900 pr-4">회원가입 시 필요한 서류는 무엇인가요?</span>
+                <svg class="faq-icon w-5 h-5 text-gray-400 flex-shrink-0 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </button>
+              <div class="faq-answer mt-3">
+                <p class="text-sm text-gray-700 leading-relaxed">
+                  사업자등록증 또는 개인사업자 증명서류가 필요합니다. 해외 바이어의 경우 해당 국가의 사업자 등록 증명서를 제출하시면 됩니다. 서류 검토는 1-2일 정도 소요됩니다.
+                </p>
+              </div>
+            </div>
+
+            <!-- FAQ 2 -->
+            <div class="faq-item p-4">
+              <button class="w-full flex items-center justify-between text-left" onclick="toggleFaq(this)">
+                <span class="font-semibold text-gray-900 pr-4">언어 설정은 어떻게 변경하나요?</span>
+                <svg class="faq-icon w-5 h-5 text-gray-400 flex-shrink-0 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </button>
+              <div class="faq-answer mt-3">
+                <p class="text-sm text-gray-700 leading-relaxed">
+                  마이페이지 > 국가 및 언어 메뉴에서 사용 언어를 변경할 수 있습니다. 언어를 변경하면 앱의 모든 텍스트가 선택한 언어로 표시됩니다. 한국어, 영어, 키르기스어, 몽골어, 러시아어, 베트남어를 지원합니다.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      // FAQ 아코디언 토글
+      function toggleFaq(button) {
+        const faqItem = button.closest('.faq-item');
+        const isActive = faqItem.classList.contains('active');
+        
+        // 모든 FAQ 닫기
+        document.querySelectorAll('.faq-item').forEach((item) => {
+          item.classList.remove('active');
+        });
+        
+        // 클릭한 항목만 열기/닫기
+        if (!isActive) {
+          faqItem.classList.add('active');
+        }
+      }
+
+      // 검색 기능
+      const searchInput = document.getElementById('faq-search');
+      searchInput?.addEventListener('input', (e) => {
+        const searchTerm = e.target.value.toLowerCase();
+        const faqItems = document.querySelectorAll('.faq-item');
+        
+        faqItems.forEach((item) => {
+          const question = item.querySelector('span').textContent.toLowerCase();
+          const answer = item.querySelector('.faq-answer p').textContent.toLowerCase();
+          const section = item.closest('section');
+          
+          if (question.includes(searchTerm) || answer.includes(searchTerm)) {
+            item.style.display = '';
+            section.style.display = '';
+          } else {
+            item.style.display = 'none';
+          }
+          
+          // 섹션 내 모든 FAQ가 숨겨지면 섹션도 숨기기
+          const visibleItems = Array.from(section.querySelectorAll('.faq-item')).filter(
+            (item) => item.style.display !== 'none'
+          );
+          if (visibleItems.length === 0) {
+            section.style.display = 'none';
+          } else {
+            section.style.display = '';
+          }
+        });
+        
+        // 검색어가 없으면 모든 항목 표시
+        if (!searchTerm) {
+          faqItems.forEach((item) => {
+            item.style.display = '';
+            item.closest('section').style.display = '';
+          });
+        }
+      });
+    </script>
+  </body>
+</html>
+
+

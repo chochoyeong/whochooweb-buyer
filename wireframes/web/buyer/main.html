@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>메인 - 후추</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-gray-50">
+
+  <!-- ============================================ -->
+  <!-- 헤더 -->
+  <!-- ============================================ -->
+  <header class="absolute top-0 left-0 right-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 py-4">
+      <div class="flex items-center justify-between gap-4">
+        <div class="flex items-center gap-6 min-w-0">
+          <a href="#" class="flex items-center gap-2 font-bold text-white">
+            <span class="inline-flex w-8 h-8 rounded-lg bg-blue-600 items-center justify-center text-white">w</span>
+            <span class="text-xl tracking-tight">whochoo</span>
+          </a>
+
+          <nav class="hidden lg:flex items-center space-x-8">
+            <a href="#" class="text-white font-semibold">홈</a>
+            <a href="./special-offer.html" class="text-gray-200 hover:text-white">스페셜오퍼</a>
+            <a href="./inquiry-management.html" class="text-gray-200 hover:text-white">문의 관리</a>
+          </nav>
+        </div>
+
+        <!-- 상단 검색바 (히어로로 이동) -->
+        <div class="hidden md:block flex-1"></div>
+
+        <div class="flex items-center gap-3">
+          <a href="#" class="hidden sm:inline-block text-gray-400 hover:text-white text-sm">Contact Us</a>
+          <div id="header-auth" class="flex items-center gap-2">
+            <button type="button" id="btn-login" class="bg-blue-600 text-white px-4 py-2 rounded-full hover:bg-blue-700 font-semibold text-sm">로그인</button>
+            <div id="header-logged-in" class="hidden items-center gap-2">
+              <button type="button" id="btn-notification" class="relative p-2 rounded-full text-white hover:bg-white/10 transition-colors" title="알림">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+                <span id="notification-badge" class="absolute -top-0.5 -right-0.5 w-4 h-4 bg-red-500 rounded-full text-[10px] text-white flex items-center justify-center font-bold">3</span>
+              </button>
+              <a href="./mypage.html" id="btn-profile" class="flex items-center gap-2 rounded-full focus:outline-none ring-2 ring-transparent hover:ring-white/50" title="마이페이지">
+                <span id="header-profile-img" class="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center text-white font-semibold text-sm border-2 border-white/40">U</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 알림 오버레이 -->
+  <div id="notification-overlay" class="fixed inset-0 z-[100] hidden" aria-hidden="true">
+    <div class="absolute inset-0 bg-black/50" id="notification-overlay-backdrop"></div>
+    <div class="absolute top-20 right-4 sm:right-6 max-w-sm w-full bg-white rounded-xl shadow-xl border border-gray-200 overflow-hidden" id="notification-panel">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-gray-200 bg-gray-50">
+        <h3 class="font-semibold text-gray-900">알림</h3>
+        <button type="button" id="notification-close" class="p-1 rounded-lg text-gray-500 hover:bg-gray-200 hover:text-gray-700">&times;</button>
+      </div>
+      <ul class="max-h-80 overflow-y-auto">
+        <li class="px-4 py-3 border-b border-gray-100 hover:bg-gray-50">
+          <p class="text-sm font-medium text-gray-900">스페셜오퍼 입찰이 도착했어요</p>
+          <p class="text-xs text-gray-500 mt-0.5">SO-2026-001 · 방금 전</p>
+        </li>
+        <li class="px-4 py-3 border-b border-gray-100 hover:bg-gray-50">
+          <p class="text-sm font-medium text-gray-900">문의 답변이 도착했어요</p>
+          <p class="text-xs text-gray-500 mt-0.5">현대 쏘나타 문의 · 1시간 전</p>
+        </li>
+        <li class="px-4 py-3 border-b border-gray-100 hover:bg-gray-50">
+          <p class="text-sm font-medium text-gray-900">관심 차량 가격이 변경되었어요</p>
+          <p class="text-xs text-gray-500 mt-0.5">기아 K5 · 3시간 전</p>
+        </li>
+        <li class="px-4 py-3 hover:bg-gray-50">
+          <p class="text-sm font-medium text-gray-900">새로운 매물이 등록되었어요</p>
+          <p class="text-xs text-gray-500 mt-0.5">찜한 조건과 유사 · 어제</p>
+        </li>
+      </ul>
+      <div class="px-4 py-2 border-t border-gray-200 bg-gray-50">
+        <a href="#" class="text-sm text-blue-600 hover:text-blue-700 font-medium">알림 전체 보기</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- 메인 콘텐츠 -->
+  <!-- ============================================ -->
+  <main class="max-w-7xl mx-auto px-6 py-8">
+
+    <!-- 히어로 (Figma 인덱스 느낌 차용) -->
+    <section class="relative -mx-6 -mt-8 px-6 pt-24 pb-16 overflow-hidden">
+      <!-- 배경 -->
+      <div class="absolute inset-0 bg-gradient-to-br from-black via-slate-950 to-blue-950"></div>
+      <div class="absolute inset-0 opacity-70" style="background: radial-gradient(900px 400px at 20% 30%, rgba(37,99,235,0.35), transparent 60%), radial-gradient(700px 350px at 80% 70%, rgba(147,51,234,0.28), transparent 60%);"></div>
+
+      <!-- 흐릿한 차량 실루엣(플레이스홀더) -->
+      <div class="absolute -bottom-14 left-1/2 -translate-x-1/2 w-[900px] max-w-[120vw] h-[320px] opacity-60 blur-2xl">
+        <div class="w-full h-full rounded-[80px] bg-white/10"></div>
+      </div>
+
+      <!-- 콘텐츠 -->
+      <div class="relative max-w-7xl mx-auto">
+        <div class="text-center">
+          <h1 class="text-4xl sm:text-5xl font-extrabold text-white tracking-tight">
+            중고차 수입 어렵지 않아요.
+          </h1>
+          <p class="mt-4 text-base sm:text-lg text-gray-200">
+            현재 <span class="font-bold text-white">154,532</span>대의 차량이 등록되어 있어요.
+          </p>
+
+          <div class="mt-8 flex items-center justify-center">
+            <div class="w-full max-w-2xl">
+              <div class="bg-white/10 border border-white/10 rounded-full p-2 backdrop-blur">
+                <div class="flex items-center gap-2">
+                  <div class="flex-1 relative">
+                    <input
+                      type="text"
+                      placeholder="브랜드나 모델명으로 검색해보세요."
+                      class="w-full bg-transparent text-white placeholder:text-gray-300 focus:outline-none px-4 py-3 pr-12"
+                    >
+                    <span class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-200">🔎</span>
+                  </div>
+                  <button class="bg-blue-600 text-white px-6 py-3 rounded-full hover:bg-blue-700 font-semibold whitespace-nowrap">
+                    검색
+                  </button>
+                </div>
+              </div>
+              <div class="mt-3 flex flex-wrap items-center justify-center gap-2 text-sm">
+                <span class="text-gray-300">추천 검색:</span>
+                <button class="text-white/90 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 px-3 py-1 rounded-full">쏘렌토</button>
+                <button class="text-white/90 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 px-3 py-1 rounded-full">아반떼</button>
+                <button class="text-white/90 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 px-3 py-1 rounded-full">SUV</button>
+                <button class="text-white/90 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 px-3 py-1 rounded-full">하이브리드</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 큐레이션 메뉴 + 매물 + 최근 본 차량 -->
+    <section class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-9">
+        <!-- 큐레이션 메뉴 (테마 클릭 시 해당 매물 필터) -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" class="curation-btn px-4 py-2.5 rounded-full text-sm font-medium border border-gray-300 text-gray-700 bg-white hover:bg-gray-50 hover:border-gray-400 transition-colors" data-curation="all">전체</button>
+          <button type="button" class="curation-btn px-4 py-2.5 rounded-full text-sm font-medium border border-gray-300 text-gray-700 bg-white hover:bg-gray-50 hover:border-gray-400 transition-colors" data-curation="korean">한국 브랜드</button>
+          <button type="button" class="curation-btn px-4 py-2.5 rounded-full text-sm font-medium border border-gray-300 text-gray-700 bg-white hover:bg-gray-50 hover:border-gray-400 transition-colors" data-curation="supercar">슈퍼카</button>
+          <button type="button" class="curation-btn px-4 py-2.5 rounded-full text-sm font-medium border border-gray-300 text-gray-700 bg-white hover:bg-gray-50 hover:border-gray-400 transition-colors" data-curation="under10k">1만 달러 미만</button>
+          <button type="button" class="curation-btn px-4 py-2.5 rounded-full text-sm font-medium border border-gray-300 text-gray-700 bg-white hover:bg-gray-50 hover:border-gray-400 transition-colors" data-curation="under3yr">3년 미만</button>
+        </div>
+
+        <!-- 매물 그리드 (한 줄에 5개) -->
+        <div class="mt-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4" id="vehicle-grid">
+          <!-- 카드 1: 한국 브랜드, 1만 달러 초과, 3년 미만 -->
+          <article class="vehicle-card bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-shadow cursor-pointer" data-curation="korean under3yr">
+            <div class="relative aspect-[4/3] bg-gray-100">
+              <div class="absolute inset-0 flex items-center justify-center text-gray-400">🚗 차량 이미지</div>
+              <span class="absolute top-3 left-3 bg-green-500 text-white text-xs px-2 py-1 rounded">무사고</span>
+              <button class="absolute top-3 right-3 w-8 h-8 bg-white rounded-full shadow flex items-center justify-center hover:scale-110 transition-transform">
+                <span class="text-gray-400">♡</span>
+              </button>
+            </div>
+            <div class="p-4">
+              <h3 class="font-semibold text-gray-900">현대 소나타</h3>
+              <p class="text-sm text-gray-500 mt-1">DN8 2.0 프리미엄</p>
+              <div class="flex items-center space-x-3 mt-3 text-sm text-gray-500">
+                <span>2022년</span><span>•</span><span>35,000km</span><span>•</span><span>가솔린</span>
+              </div>
+              <div class="mt-4 flex items-center justify-between">
+                <span class="text-xl font-bold text-blue-600">$18,500</span>
+                <button class="text-sm text-blue-600 hover:text-blue-700 font-medium">상세보기 →</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 카드 2: 한국 브랜드, 3년 미만 -->
+          <article class="vehicle-card bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-shadow cursor-pointer" data-curation="korean under3yr">
+            <div class="relative aspect-[4/3] bg-gray-100">
+              <div class="absolute inset-0 flex items-center justify-center text-gray-400">🚗 차량 이미지</div>
+              <span class="absolute top-3 left-3 bg-green-500 text-white text-xs px-2 py-1 rounded">무사고</span>
+              <button class="absolute top-3 right-3 w-8 h-8 bg-white rounded-full shadow flex items-center justify-center hover:scale-110 transition-transform">
+                <span class="text-red-500">♥</span>
+              </button>
+            </div>
+            <div class="p-4">
+              <h3 class="font-semibold text-gray-900">기아 K5</h3>
+              <p class="text-sm text-gray-500 mt-1">DL3 2.0 시그니처</p>
+              <div class="flex items-center space-x-3 mt-3 text-sm text-gray-500">
+                <span>2021년</span><span>•</span><span>42,000km</span><span>•</span><span>가솔린</span>
+              </div>
+              <div class="mt-4 flex items-center justify-between">
+                <span class="text-xl font-bold text-blue-600">$16,800</span>
+                <button class="text-sm text-blue-600 hover:text-blue-700 font-medium">상세보기 →</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 카드 3: 한국 브랜드, 3년 미만 -->
+          <article class="vehicle-card bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-shadow cursor-pointer" data-curation="korean under3yr">
+            <div class="relative aspect-[4/3] bg-gray-100">
+              <div class="absolute inset-0 flex items-center justify-center text-gray-400">🚗 차량 이미지</div>
+              <button class="absolute top-3 right-3 w-8 h-8 bg-white rounded-full shadow flex items-center justify-center hover:scale-110 transition-transform">
+                <span class="text-gray-400">♡</span>
+              </button>
+            </div>
+            <div class="p-4">
+              <h3 class="font-semibold text-gray-900">현대 투싼</h3>
+              <p class="text-sm text-gray-500 mt-1">NX4 1.6T 프리미엄</p>
+              <div class="flex items-center space-x-3 mt-3 text-sm text-gray-500">
+                <span>2023년</span><span>•</span><span>15,000km</span><span>•</span><span>가솔린</span>
+              </div>
+              <div class="mt-4 flex items-center justify-between">
+                <span class="text-xl font-bold text-blue-600">$24,500</span>
+                <button class="text-sm text-blue-600 hover:text-blue-700 font-medium">상세보기 →</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 카드 4: 슈퍼카 -->
+          <article class="vehicle-card bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-shadow cursor-pointer" data-curation="supercar">
+            <div class="relative aspect-[4/3] bg-gray-100">
+              <div class="absolute inset-0 flex items-center justify-center text-gray-400">🚗 차량 이미지</div>
+              <button class="absolute top-3 right-3 w-8 h-8 bg-white rounded-full shadow flex items-center justify-center hover:scale-110 transition-transform">
+                <span class="text-gray-400">♡</span>
+              </button>
+            </div>
+            <div class="p-4">
+              <h3 class="font-semibold text-gray-900">BMW 5시리즈</h3>
+              <p class="text-sm text-gray-500 mt-1">530i M Sport</p>
+              <div class="flex items-center space-x-3 mt-3 text-sm text-gray-500">
+                <span>2020년</span><span>•</span><span>58,000km</span><span>•</span><span>가솔린</span>
+              </div>
+              <div class="mt-4 flex items-center justify-between">
+                <span class="text-xl font-bold text-blue-600">$35,000</span>
+                <button class="text-sm text-blue-600 hover:text-blue-700 font-medium">상세보기 →</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 카드 5: 한국 브랜드, 1만 달러 미만 -->
+          <article class="vehicle-card bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-shadow cursor-pointer" data-curation="korean under10k">
+            <div class="relative aspect-[4/3] bg-gray-100">
+              <div class="absolute inset-0 flex items-center justify-center text-gray-400">🚗 차량 이미지</div>
+              <span class="absolute top-3 left-3 bg-green-500 text-white text-xs px-2 py-1 rounded">무사고</span>
+              <button class="absolute top-3 right-3 w-8 h-8 bg-white rounded-full shadow flex items-center justify-center hover:scale-110 transition-transform">
+                <span class="text-gray-400">♡</span>
+              </button>
+            </div>
+            <div class="p-4">
+              <h3 class="font-semibold text-gray-900">기아 스포티지</h3>
+              <p class="text-sm text-gray-500 mt-1">NQ5 2.0 시그니처</p>
+              <div class="flex items-center space-x-3 mt-3 text-sm text-gray-500">
+                <span>2022년</span><span>•</span><span>28,000km</span><span>•</span><span>디젤</span>
+              </div>
+              <div class="mt-4 flex items-center justify-between">
+                <span class="text-xl font-bold text-blue-600">$22,000</span>
+                <button class="text-sm text-blue-600 hover:text-blue-700 font-medium">상세보기 →</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 카드 6: 한국 브랜드, 3년 미만 -->
+          <article class="vehicle-card bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-shadow cursor-pointer" data-curation="korean under3yr">
+            <div class="relative aspect-[4/3] bg-gray-100">
+              <div class="absolute inset-0 flex items-center justify-center text-gray-400">🚗 차량 이미지</div>
+              <span class="absolute top-3 left-3 bg-green-500 text-white text-xs px-2 py-1 rounded">무사고</span>
+              <button class="absolute top-3 right-3 w-8 h-8 bg-white rounded-full shadow flex items-center justify-center hover:scale-110 transition-transform">
+                <span class="text-red-500">♥</span>
+              </button>
+            </div>
+            <div class="p-4">
+              <h3 class="font-semibold text-gray-900">현대 아반떼</h3>
+              <p class="text-sm text-gray-500 mt-1">CN7 1.6 모던</p>
+              <div class="flex items-center space-x-3 mt-3 text-sm text-gray-500">
+                <span>2021년</span><span>•</span><span>45,000km</span><span>•</span><span>가솔린</span>
+              </div>
+              <div class="mt-4 flex items-center justify-between">
+                <span class="text-xl font-bold text-blue-600">$14,500</span>
+                <button class="text-sm text-blue-600 hover:text-blue-700 font-medium">상세보기 →</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 카드 7: 1만 달러 미만 -->
+          <article class="vehicle-card bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-shadow cursor-pointer" data-curation="under10k">
+            <div class="relative aspect-[4/3] bg-gray-100">
+              <div class="absolute inset-0 flex items-center justify-center text-gray-400">🚗 차량 이미지</div>
+              <button class="absolute top-3 right-3 w-8 h-8 bg-white rounded-full shadow flex items-center justify-center hover:scale-110 transition-transform">
+                <span class="text-gray-400">♡</span>
+              </button>
+            </div>
+            <div class="p-4">
+              <h3 class="font-semibold text-gray-900">토요타 프리우스</h3>
+              <p class="text-sm text-gray-500 mt-1">하이브리드</p>
+              <div class="flex items-center space-x-3 mt-3 text-sm text-gray-500">
+                <span>2019년</span><span>•</span><span>65,000km</span><span>•</span><span>하이브리드</span>
+              </div>
+              <div class="mt-4 flex items-center justify-between">
+                <span class="text-xl font-bold text-blue-600">$15,400</span>
+                <button class="text-sm text-blue-600 hover:text-blue-700 font-medium">상세보기 →</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 카드 8: 슈퍼카 -->
+          <article class="vehicle-card bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-shadow cursor-pointer" data-curation="supercar">
+            <div class="relative aspect-[4/3] bg-gray-100">
+              <div class="absolute inset-0 flex items-center justify-center text-gray-400">🚗 차량 이미지</div>
+              <span class="absolute top-3 left-3 bg-green-500 text-white text-xs px-2 py-1 rounded">무사고</span>
+              <button class="absolute top-3 right-3 w-8 h-8 bg-white rounded-full shadow flex items-center justify-center hover:scale-110 transition-transform">
+                <span class="text-gray-400">♡</span>
+              </button>
+            </div>
+            <div class="p-4">
+              <h3 class="font-semibold text-gray-900">벤츠 E클래스</h3>
+              <p class="text-sm text-gray-500 mt-1">E 250</p>
+              <div class="flex items-center space-x-3 mt-3 text-sm text-gray-500">
+                <span>2020년</span><span>•</span><span>39,000km</span><span>•</span><span>가솔린</span>
+              </div>
+              <div class="mt-4 flex items-center justify-between">
+                <span class="text-xl font-bold text-blue-600">$41,200</span>
+                <button class="text-sm text-blue-600 hover:text-blue-700 font-medium">상세보기 →</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 카드 9: 한국 브랜드 -->
+          <article class="vehicle-card bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-shadow cursor-pointer" data-curation="korean">
+            <div class="relative aspect-[4/3] bg-gray-100">
+              <div class="absolute inset-0 flex items-center justify-center text-gray-400">🚗 차량 이미지</div>
+              <button class="absolute top-3 right-3 w-8 h-8 bg-white rounded-full shadow flex items-center justify-center hover:scale-110 transition-transform">
+                <span class="text-gray-400">♡</span>
+              </button>
+            </div>
+            <div class="p-4">
+              <h3 class="font-semibold text-gray-900">기아 카니발</h3>
+              <p class="text-sm text-gray-500 mt-1">9인승</p>
+              <div class="flex items-center space-x-3 mt-3 text-sm text-gray-500">
+                <span>2022년</span><span>•</span><span>31,000km</span><span>•</span><span>디젤</span>
+              </div>
+              <div class="mt-4 flex items-center justify-between">
+                <span class="text-xl font-bold text-blue-600">$27,900</span>
+                <button class="text-sm text-blue-600 hover:text-blue-700 font-medium">상세보기 →</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- 페이지네이션 -->
+        <div class="mt-10 flex items-center justify-center space-x-2">
+          <button class="px-4 py-2 border border-gray-300 rounded-lg text-gray-500 hover:bg-gray-50">← 이전</button>
+          <button class="px-4 py-2 bg-blue-600 text-white rounded-lg">1</button>
+          <button class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50">2</button>
+          <button class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50">3</button>
+          <span class="px-2 text-gray-400">...</span>
+          <button class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50">12</button>
+          <button class="px-4 py-2 border border-gray-300 rounded-lg text-gray-500 hover:bg-gray-50">다음 →</button>
+        </div>
+      </div>
+
+      <!-- 최근 본 차량 (사이드) -->
+      <aside class="lg:col-span-3">
+        <section class="bg-white rounded-lg shadow-sm border border-gray-200 p-4 sticky top-24">
+          <h2 class="text-sm font-semibold text-gray-900">최근 본 차량</h2>
+          <p class="mt-1 text-xs text-gray-500">최근 조회한 차량이 여기에 표시됩니다.</p>
+          <ul class="mt-4 space-y-3">
+            <li>
+              <a href="#" class="flex gap-3 p-2 rounded-lg hover:bg-gray-50 transition-colors">
+                <div class="w-16 h-12 rounded bg-gray-200 shrink-0 flex items-center justify-center text-gray-400 text-xs">사진</div>
+                <div class="min-w-0 flex-1">
+                  <p class="text-sm font-medium text-gray-900 truncate">현대 쏘나타</p>
+                  <p class="text-xs text-gray-500">$18,500</p>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="flex gap-3 p-2 rounded-lg hover:bg-gray-50 transition-colors">
+                <div class="w-16 h-12 rounded bg-gray-200 shrink-0 flex items-center justify-center text-gray-400 text-xs">사진</div>
+                <div class="min-w-0 flex-1">
+                  <p class="text-sm font-medium text-gray-900 truncate">기아 K5</p>
+                  <p class="text-xs text-gray-500">$16,800</p>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="flex gap-3 p-2 rounded-lg hover:bg-gray-50 transition-colors">
+                <div class="w-16 h-12 rounded bg-gray-200 shrink-0 flex items-center justify-center text-gray-400 text-xs">사진</div>
+                <div class="min-w-0 flex-1">
+                  <p class="text-sm font-medium text-gray-900 truncate">현대 투싼</p>
+                  <p class="text-xs text-gray-500">$24,500</p>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="flex gap-3 p-2 rounded-lg hover:bg-gray-50 transition-colors">
+                <div class="w-16 h-12 rounded bg-gray-200 shrink-0 flex items-center justify-center text-gray-400 text-xs">사진</div>
+                <div class="min-w-0 flex-1">
+                  <p class="text-sm font-medium text-gray-900 truncate">BMW 5시리즈</p>
+                  <p class="text-xs text-gray-500">$35,000</p>
+                </div>
+              </a>
+            </li>
+          </ul>
+        </section>
+      </aside>
+    </section>
+
+    <!-- 인기 차량 랭킹 + 바이어 찜 많은 차량 (나란히) -->
+    <div class="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <!-- 요즘 [국가]에서 인기 많은 차량 모델 -->
+      <section class="bg-white rounded-lg shadow-sm border border-gray-200 p-5">
+        <h2 class="text-lg font-semibold text-gray-900">요즘 <span id="ranking-country">베트남</span>에서 인기 많은 차량 모델이에요!</h2>
+        <p class="mt-1 text-sm text-gray-500">접속한 지역 기준 인기 차량을 보여드려요.</p>
+        <ul class="mt-4 space-y-3" aria-label="인기 차량 랭킹 1~5위">
+          <li class="flex items-center gap-4 p-3 rounded-lg bg-gray-50 hover:bg-gray-100 transition-colors">
+            <span class="flex items-center justify-center w-8 h-8 rounded-full bg-blue-600 text-white text-sm font-bold shrink-0">1</span>
+            <div class="w-14 h-14 rounded-lg bg-gray-200 shrink-0 flex items-center justify-center text-gray-400 text-xs">사진</div>
+            <div class="min-w-0">
+              <p class="font-semibold text-gray-900">현대 투싼</p>
+              <p class="text-sm text-gray-500">NX4 1.6T</p>
+            </div>
+          </li>
+          <li class="flex items-center gap-4 p-3 rounded-lg bg-gray-50 hover:bg-gray-100 transition-colors">
+            <span class="flex items-center justify-center w-8 h-8 rounded-full bg-gray-400 text-white text-sm font-bold shrink-0">2</span>
+            <div class="w-14 h-14 rounded-lg bg-gray-200 shrink-0 flex items-center justify-center text-gray-400 text-xs">사진</div>
+            <div class="min-w-0">
+              <p class="font-semibold text-gray-900">기아 K5</p>
+              <p class="text-sm text-gray-500">DL3 2.0 시그니처</p>
+            </div>
+          </li>
+          <li class="flex items-center gap-4 p-3 rounded-lg bg-gray-50 hover:bg-gray-100 transition-colors">
+            <span class="flex items-center justify-center w-8 h-8 rounded-full bg-amber-600 text-white text-sm font-bold shrink-0">3</span>
+            <div class="w-14 h-14 rounded-lg bg-gray-200 shrink-0 flex items-center justify-center text-gray-400 text-xs">사진</div>
+            <div class="min-w-0">
+              <p class="font-semibold text-gray-900">현대 쏘나타</p>
+              <p class="text-sm text-gray-500">DN8 2.0 프리미엄</p>
+            </div>
+          </li>
+          <li class="flex items-center gap-4 p-3 rounded-lg bg-gray-50 hover:bg-gray-100 transition-colors">
+            <span class="flex items-center justify-center w-8 h-8 rounded-full bg-gray-500 text-white text-sm font-bold shrink-0">4</span>
+            <div class="w-14 h-14 rounded-lg bg-gray-200 shrink-0 flex items-center justify-center text-gray-400 text-xs">사진</div>
+            <div class="min-w-0">
+              <p class="font-semibold text-gray-900">기아 쏘렌토</p>
+              <p class="text-sm text-gray-500">MQ4 2.2 디젤</p>
+            </div>
+          </li>
+          <li class="flex items-center gap-4 p-3 rounded-lg bg-gray-50 hover:bg-gray-100 transition-colors">
+            <span class="flex items-center justify-center w-8 h-8 rounded-full bg-gray-500 text-white text-sm font-bold shrink-0">5</span>
+            <div class="w-14 h-14 rounded-lg bg-gray-200 shrink-0 flex items-center justify-center text-gray-400 text-xs">사진</div>
+            <div class="min-w-0">
+              <p class="font-semibold text-gray-900">현대 아반떼</p>
+              <p class="text-sm text-gray-500">CN7 1.6</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 많은 바이어가 이 차량을 찜했어요! -->
+      <section class="bg-white rounded-lg shadow-sm border border-gray-200 p-5">
+        <h2 class="text-lg font-semibold text-gray-900">많은 바이어가 이 차량을 찜했어요!</h2>
+        <p class="mt-1 text-sm text-gray-500">바이어들이 좋아요를 많이 누른 차량이에요.</p>
+        <ul class="mt-4 space-y-3" aria-label="찜 많은 차량 5개">
+          <li class="flex items-center gap-4 p-3 rounded-lg bg-gray-50 hover:bg-gray-100 transition-colors">
+            <div class="w-14 h-14 rounded-lg bg-gray-200 shrink-0 flex items-center justify-center text-gray-400 text-xs">사진</div>
+            <div class="min-w-0 flex-1">
+              <p class="font-semibold text-gray-900">현대 쏘나타</p>
+              <p class="text-sm text-gray-500">DN8 2.0 프리미엄 · $18,500</p>
+            </div>
+            <span class="shrink-0 text-sm font-semibold text-red-500">찜 328</span>
+          </li>
+          <li class="flex items-center gap-4 p-3 rounded-lg bg-gray-50 hover:bg-gray-100 transition-colors">
+            <div class="w-14 h-14 rounded-lg bg-gray-200 shrink-0 flex items-center justify-center text-gray-400 text-xs">사진</div>
+            <div class="min-w-0 flex-1">
+              <p class="font-semibold text-gray-900">기아 K5</p>
+              <p class="text-sm text-gray-500">DL3 2.0 시그니처 · $16,800</p>
+            </div>
+            <span class="shrink-0 text-sm font-semibold text-red-500">찜 256</span>
+          </li>
+          <li class="flex items-center gap-4 p-3 rounded-lg bg-gray-50 hover:bg-gray-100 transition-colors">
+            <div class="w-14 h-14 rounded-lg bg-gray-200 shrink-0 flex items-center justify-center text-gray-400 text-xs">사진</div>
+            <div class="min-w-0 flex-1">
+              <p class="font-semibold text-gray-900">현대 투싼</p>
+              <p class="text-sm text-gray-500">NX4 1.6T 프리미엄 · $24,500</p>
+            </div>
+            <span class="shrink-0 text-sm font-semibold text-red-500">찜 189</span>
+          </li>
+          <li class="flex items-center gap-4 p-3 rounded-lg bg-gray-50 hover:bg-gray-100 transition-colors">
+            <div class="w-14 h-14 rounded-lg bg-gray-200 shrink-0 flex items-center justify-center text-gray-400 text-xs">사진</div>
+            <div class="min-w-0 flex-1">
+              <p class="font-semibold text-gray-900">기아 쏘렌토</p>
+              <p class="text-sm text-gray-500">MQ4 2.2 디젤 · $28,900</p>
+            </div>
+            <span class="shrink-0 text-sm font-semibold text-red-500">찜 142</span>
+          </li>
+          <li class="flex items-center gap-4 p-3 rounded-lg bg-gray-50 hover:bg-gray-100 transition-colors">
+            <div class="w-14 h-14 rounded-lg bg-gray-200 shrink-0 flex items-center justify-center text-gray-400 text-xs">사진</div>
+            <div class="min-w-0 flex-1">
+              <p class="font-semibold text-gray-900">현대 아반떼</p>
+              <p class="text-sm text-gray-500">CN7 1.6 모던 · $14,500</p>
+            </div>
+            <span class="shrink-0 text-sm font-semibold text-red-500">찜 98</span>
+          </li>
+        </ul>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- ============================================ -->
+  <!-- 푸터 -->
+  <!-- ============================================ -->
+  <footer class="bg-gray-800 text-gray-400 mt-16">
+    <div class="max-w-7xl mx-auto px-6 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div>
+          <h4 class="text-white font-semibold mb-4">서비스 정보</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#" class="hover:text-white">회사 소개</a></li>
+            <li><a href="#" class="hover:text-white">서비스 안내</a></li>
+            <li><a href="#" class="hover:text-white">자주 하는 질문</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-white font-semibold mb-4">이용약관</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#" class="hover:text-white">개인정보처리방침</a></li>
+            <li><a href="#" class="hover:text-white">서비스 이용약관</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-white font-semibold mb-4">고객센터</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#" class="hover:text-white">1:1 문의</a></li>
+            <li><a href="#" class="hover:text-white">공지사항</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-white font-semibold text-xl mb-4">🌶️ 후추</h4>
+          <p class="text-sm">
+            B2B 중고차 수출 플랫폼<br>
+            신뢰할 수 있는 글로벌 거래
+          </p>
+        </div>
+      </div>
+      <div class="border-t border-gray-700 mt-8 pt-8 text-sm text-center">
+        © 2025 whochoo. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var buttons = document.querySelectorAll('.curation-btn');
+      var cards = document.querySelectorAll('.vehicle-card');
+
+      function filterBy(curation) {
+        buttons.forEach(function (btn) {
+          var isActive = btn.getAttribute('data-curation') === curation;
+          btn.classList.toggle('bg-blue-600', isActive);
+          btn.classList.toggle('text-white', isActive);
+          btn.classList.toggle('border-blue-600', isActive);
+          btn.classList.toggle('bg-white', !isActive);
+          btn.classList.toggle('text-gray-700', !isActive);
+          btn.classList.toggle('border-gray-300', !isActive);
+        });
+        cards.forEach(function (card) {
+          var tags = (card.getAttribute('data-curation') || '').split(/\s+/);
+          var show = curation === 'all' || tags.indexOf(curation) !== -1;
+          card.classList.toggle('hidden', !show);
+        });
+      }
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          filterBy(this.getAttribute('data-curation'));
+        });
+      });
+      filterBy('all');
+    })();
+  </script>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = 'whochoo_buyer_logged_in';
+      var btnLogin = document.getElementById('btn-login');
+      var headerLoggedIn = document.getElementById('header-logged-in');
+      var btnNotification = document.getElementById('btn-notification');
+      var overlay = document.getElementById('notification-overlay');
+      var overlayBackdrop = document.getElementById('notification-overlay-backdrop');
+      var btnClose = document.getElementById('notification-close');
+
+      function isLoggedIn() {
+        return localStorage.getItem(STORAGE_KEY) === '1';
+      }
+
+      function setLoggedIn(value) {
+        if (value) {
+          localStorage.setItem(STORAGE_KEY, '1');
+          if (btnLogin) btnLogin.classList.add('hidden');
+          if (headerLoggedIn) {
+            headerLoggedIn.classList.remove('hidden');
+            headerLoggedIn.classList.add('flex');
+          }
+        } else {
+          localStorage.removeItem(STORAGE_KEY);
+          if (btnLogin) btnLogin.classList.remove('hidden');
+          if (headerLoggedIn) {
+            headerLoggedIn.classList.add('hidden');
+            headerLoggedIn.classList.remove('flex');
+          }
+        }
+      }
+
+      function showNotificationPanel() {
+        if (overlay) {
+          overlay.classList.remove('hidden');
+          overlay.setAttribute('aria-hidden', 'false');
+        }
+      }
+
+      function hideNotificationPanel() {
+        if (overlay) {
+          overlay.classList.add('hidden');
+          overlay.setAttribute('aria-hidden', 'true');
+        }
+      }
+
+      if (btnLogin) {
+        btnLogin.addEventListener('click', function (e) {
+          e.preventDefault();
+          setLoggedIn(true);
+        });
+      }
+
+      if (btnNotification) {
+        btnNotification.addEventListener('click', showNotificationPanel);
+      }
+
+      if (overlayBackdrop) {
+        overlayBackdrop.addEventListener('click', hideNotificationPanel);
+      }
+
+      if (btnClose) {
+        btnClose.addEventListener('click', hideNotificationPanel);
+      }
+
+      if (isLoggedIn()) {
+        setLoggedIn(true);
+      }
+    })();
+  </script>
+
+</body>
+</html>
+

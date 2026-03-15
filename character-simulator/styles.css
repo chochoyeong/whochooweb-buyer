@@ -1,0 +1,113 @@
+/* 커스텀 스타일 */
+#interactionLog::-webkit-scrollbar,
+#relationshipStatus::-webkit-scrollbar,
+#messageArea::-webkit-scrollbar {
+    width: 8px;
+}
+
+#interactionLog::-webkit-scrollbar-track,
+#relationshipStatus::-webkit-scrollbar-track,
+#messageArea::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+#interactionLog::-webkit-scrollbar-thumb,
+#relationshipStatus::-webkit-scrollbar-thumb,
+#messageArea::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 10px;
+}
+
+#interactionLog::-webkit-scrollbar-thumb:hover,
+#relationshipStatus::-webkit-scrollbar-thumb:hover,
+#messageArea::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* 애니메이션 */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.3s ease-in;
+}
+
+/* 관계 단계별 색상 */
+.relationship-0 { color: #6B7280; } /* 얼굴만 아는 사이 */
+.relationship-1 { color: #9CA3AF; } /* 서먹함 */
+.relationship-2 { color: #60A5FA; } /* 지인 */
+.relationship-3 { color: #34D399; } /* 친구 */
+.relationship-4 { color: #10B981; } /* 친한 친구 */
+.relationship-5 { color: #3B82F6; } /* 베스트프렌드 */
+.relationship-6 { color: #EC4899; } /* 연인 */
+
+/* 탭 스타일 */
+.tab-btn {
+    transition: all 0.2s ease;
+}
+
+.tab-btn:hover {
+    background-color: #f9fafb;
+}
+
+.tab-btn.active {
+    color: #9333ea;
+}
+
+/* 메시지 영역 스타일 (카카오톡 스타일) */
+#messageArea {
+    scroll-behavior: smooth;
+    background-image: 
+        repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,.03) 2px, rgba(0,0,0,.03) 4px);
+}
+
+#messageArea::-webkit-scrollbar {
+    width: 6px;
+}
+
+#messageArea::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+#messageArea::-webkit-scrollbar-thumb {
+    background: rgba(0,0,0,0.2);
+    border-radius: 3px;
+}
+
+#messageArea::-webkit-scrollbar-thumb:hover {
+    background: rgba(0,0,0,0.3);
+}
+
+/* 모달 애니메이션 */
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+#specialEventModal > div {
+    animation: modalFadeIn 0.2s ease-out;
+}
+
+/* 선택지 버튼 호버 효과 */
+.choice-btn:hover {
+    transform: translateX(4px);
+}
+
+.choice-btn {
+    transition: all 0.2s ease;
+}

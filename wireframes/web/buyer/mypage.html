@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>마이페이지 - 후추</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-gray-50">
+
+  <!-- 헤더 -->
+  <header class="bg-slate-950 text-white sticky top-0 z-50 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-6 py-4">
+      <div class="flex items-center justify-between gap-4">
+        <div class="flex items-center gap-6 min-w-0">
+          <a href="./main.html" class="flex items-center gap-2 font-bold text-white">
+            <span class="inline-flex w-8 h-8 rounded-lg bg-blue-600 items-center justify-center text-white">w</span>
+            <span class="text-xl tracking-tight">whochoo</span>
+          </a>
+          <nav class="hidden lg:flex items-center space-x-8">
+            <a href="./main.html" class="text-gray-200 hover:text-white">홈</a>
+            <a href="./special-offer.html" class="text-gray-200 hover:text-white">스페셜오퍼</a>
+            <a href="./inquiry-management.html" class="text-gray-200 hover:text-white">문의 관리</a>
+          </nav>
+        </div>
+        <div class="flex items-center gap-3">
+          <a href="#" class="hidden sm:inline-block text-gray-400 hover:text-white text-sm">Contact Us</a>
+          <div id="header-auth" class="flex items-center gap-2">
+            <button type="button" id="btn-login" class="bg-blue-600 text-white px-4 py-2 rounded-full hover:bg-blue-700 font-semibold text-sm">로그인</button>
+            <div id="header-logged-in" class="hidden items-center gap-2">
+              <button type="button" id="btn-notification" class="relative p-2 rounded-full text-white hover:bg-white/10 transition-colors" title="알림">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+                <span id="notification-badge" class="absolute -top-0.5 -right-0.5 w-4 h-4 bg-red-500 rounded-full text-[10px] text-white flex items-center justify-center font-bold">3</span>
+              </button>
+              <a href="./mypage.html" id="btn-profile" class="flex items-center gap-2 rounded-full focus:outline-none ring-2 ring-white/50" title="마이페이지">
+                <span id="header-profile-img" class="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center text-white font-semibold text-sm border-2 border-white/40">U</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div id="notification-overlay" class="fixed inset-0 z-[100] hidden" aria-hidden="true">
+    <div class="absolute inset-0 bg-black/50" id="notification-overlay-backdrop"></div>
+    <div class="absolute top-20 right-4 sm:right-6 max-w-sm w-full bg-white rounded-xl shadow-xl border border-gray-200 overflow-hidden" id="notification-panel">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-gray-200 bg-gray-50">
+        <h3 class="font-semibold text-gray-900">알림</h3>
+        <button type="button" id="notification-close" class="p-1 rounded-lg text-gray-500 hover:bg-gray-200 hover:text-gray-700">&times;</button>
+      </div>
+      <ul class="max-h-80 overflow-y-auto">
+        <li class="px-4 py-3 border-b border-gray-100 hover:bg-gray-50"><p class="text-sm font-medium text-gray-900">스페셜오퍼 입찰이 도착했어요</p><p class="text-xs text-gray-500 mt-0.5">SO-2026-001 · 방금 전</p></li>
+        <li class="px-4 py-3 border-b border-gray-100 hover:bg-gray-50"><p class="text-sm font-medium text-gray-900">문의 답변이 도착했어요</p><p class="text-xs text-gray-500 mt-0.5">현대 쏘나타 문의 · 1시간 전</p></li>
+        <li class="px-4 py-3 border-b border-gray-100 hover:bg-gray-50"><p class="text-sm font-medium text-gray-900">관심 차량 가격이 변경되었어요</p><p class="text-xs text-gray-500 mt-0.5">기아 K5 · 3시간 전</p></li>
+        <li class="px-4 py-3 hover:bg-gray-50"><p class="text-sm font-medium text-gray-900">새로운 매물이 등록되었어요</p><p class="text-xs text-gray-500 mt-0.5">찜한 조건과 유사 · 어제</p></li>
+      </ul>
+      <div class="px-4 py-2 border-t border-gray-200 bg-gray-50"><a href="#" class="text-sm text-blue-600 hover:text-blue-700 font-medium">알림 전체 보기</a></div>
+    </div>
+  </div>
+
+  <!-- 상단 타이틀 -->
+  <section class="bg-white border-b border-gray-200">
+    <div class="max-w-3xl mx-auto px-6 py-8">
+      <h1 class="text-2xl font-bold text-gray-900">마이페이지</h1>
+      <p class="mt-2 text-sm text-gray-500">나의 정보와 설정을 관리합니다.</p>
+    </div>
+  </section>
+
+  <main class="max-w-3xl mx-auto px-6 py-8 space-y-8">
+
+    <!-- 나의 정보 -->
+    <section class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-lg font-semibold text-gray-900">나의 정보</h2>
+        <a href="#" class="text-sm font-medium text-blue-600 hover:text-blue-700">나의 정보 수정</a>
+      </div>
+      <dl class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <dt class="text-sm text-gray-500">이름</dt>
+          <dd class="mt-1 font-medium text-gray-900">김바이어</dd>
+        </div>
+        <div>
+          <dt class="text-sm text-gray-500">회사 명</dt>
+          <dd class="mt-1 font-medium text-gray-900">(주)후추트레이딩</dd>
+        </div>
+      </dl>
+      <div class="mt-6 pt-6 border-t border-gray-200 flex flex-wrap gap-4">
+        <div class="bg-blue-50 rounded-lg px-4 py-3 min-w-[140px]">
+          <p class="text-xs text-blue-700 font-medium">문의중인 거래</p>
+          <p class="mt-1 text-xl font-bold text-blue-600">3건</p>
+        </div>
+        <div class="bg-indigo-50 rounded-lg px-4 py-3 min-w-[140px]">
+          <p class="text-xs text-indigo-700 font-medium">진행중 계약</p>
+          <p class="mt-1 text-xl font-bold text-indigo-600">1건</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 나의 차량 -->
+    <section class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+      <h2 class="text-lg font-semibold text-gray-900 px-6 py-4 border-b border-gray-200">나의 차량</h2>
+      <ul class="divide-y divide-gray-200">
+        <li>
+          <a href="./favorite-vehicles.html" class="flex items-center justify-between px-6 py-4 hover:bg-gray-50 transition-colors">
+            <span class="font-medium text-gray-900">관심 차량</span>
+            <span class="text-gray-400">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="flex items-center justify-between px-6 py-4 hover:bg-gray-50 transition-colors">
+            <span class="font-medium text-gray-900">최근 본 차량</span>
+            <span class="text-gray-400">→</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 마이 페이지 (설정) -->
+    <section class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+      <h2 class="text-lg font-semibold text-gray-900 px-6 py-4 border-b border-gray-200">마이 페이지</h2>
+      <ul class="divide-y divide-gray-200">
+        <li>
+          <a href="#" class="flex items-center justify-between px-6 py-4 hover:bg-gray-50 transition-colors">
+            <span class="font-medium text-gray-900">국가 및 언어</span>
+            <span class="text-gray-400">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="flex items-center justify-between px-6 py-4 hover:bg-gray-50 transition-colors">
+            <span class="font-medium text-gray-900">직원 관리</span>
+            <span class="text-gray-400">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="flex items-center justify-between px-6 py-4 hover:bg-gray-50 transition-colors">
+            <span class="font-medium text-gray-900">셀러 평가</span>
+            <span class="text-gray-400">→</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 로그아웃 / 회원탈퇴 -->
+    <section class="pt-4 space-y-3">
+      <button type="button" id="btn-logout" class="w-full py-3 px-4 rounded-lg border border-gray-300 text-gray-700 font-medium hover:bg-gray-50 transition-colors">
+        로그아웃
+      </button>
+      <div class="text-center">
+        <a href="#" class="text-sm text-gray-500 hover:text-gray-700 underline">회원탈퇴</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-gray-800 text-gray-400 mt-16">
+    <div class="max-w-7xl mx-auto px-6 py-12">
+      <div class="border-t border-gray-700 pt-8 text-sm text-center">
+        © 2025 whochoo. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = 'whochoo_buyer_logged_in';
+      var btnLogin = document.getElementById('btn-login');
+      var headerLoggedIn = document.getElementById('header-logged-in');
+      var btnNotification = document.getElementById('btn-notification');
+      var overlay = document.getElementById('notification-overlay');
+      var overlayBackdrop = document.getElementById('notification-overlay-backdrop');
+      var btnClose = document.getElementById('notification-close');
+      var btnLogout = document.getElementById('btn-logout');
+
+      function isLoggedIn() { return localStorage.getItem(STORAGE_KEY) === '1'; }
+      function setLoggedIn(value) {
+        if (value) {
+          localStorage.setItem(STORAGE_KEY, '1');
+          if (btnLogin) btnLogin.classList.add('hidden');
+          if (headerLoggedIn) { headerLoggedIn.classList.remove('hidden'); headerLoggedIn.classList.add('flex'); }
+        } else {
+          localStorage.removeItem(STORAGE_KEY);
+          if (btnLogin) btnLogin.classList.remove('hidden');
+          if (headerLoggedIn) { headerLoggedIn.classList.add('hidden'); headerLoggedIn.classList.remove('flex'); }
+        }
+      }
+      function showNotificationPanel() { if (overlay) { overlay.classList.remove('hidden'); overlay.setAttribute('aria-hidden', 'false'); } }
+      function hideNotificationPanel() { if (overlay) { overlay.classList.add('hidden'); overlay.setAttribute('aria-hidden', 'true'); } }
+
+      if (btnLogin) btnLogin.addEventListener('click', function (e) { e.preventDefault(); setLoggedIn(true); });
+      if (btnNotification) btnNotification.addEventListener('click', showNotificationPanel);
+      if (overlayBackdrop) overlayBackdrop.addEventListener('click', hideNotificationPanel);
+      if (btnClose) btnClose.addEventListener('click', hideNotificationPanel);
+      if (btnLogout) btnLogout.addEventListener('click', function () { setLoggedIn(false); });
+
+      if (isLoggedIn()) setLoggedIn(true);
+    })();
+  </script>
+
+</body>
+</html>

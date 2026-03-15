@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>차량 키워드 알림 - 후추</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      /* 앱 와이어프레임을 위한 중앙 정렬 및 최대 너비 설정 */
+      body {
+        display: flex;
+        justify-content: center;
+        background-color: #f9fafb;
+      }
+      .app-container {
+        max-width: 448px;
+        width: 100%;
+        background-color: white;
+        min-height: 100vh;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50">
+    <div class="app-container">
+      <!-- 헤더 -->
+      <header class="bg-white border-b border-gray-200 sticky top-0 z-50">
+        <div class="px-4 py-4 flex items-center">
+          <button class="mr-3 text-gray-600 hover:text-gray-900" aria-label="뒤로가기">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+            </svg>
+          </button>
+          <h1 class="text-xl font-bold text-gray-900">차량 키워드 알림</h1>
+        </div>
+      </header>
+
+      <main class="px-4 py-6 space-y-6">
+        <!-- 키워드 입력 섹션 -->
+        <section>
+          <div class="flex space-x-2">
+            <input
+              type="text"
+              id="keyword-input"
+              class="flex-1 border border-gray-300 rounded-lg px-4 py-2 text-base text-gray-900 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              placeholder="키워드를 입력해주세요. (예: 아반떼)"
+              maxlength="20"
+            />
+            <button
+              id="add-keyword-btn"
+              class="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-blue-700 whitespace-nowrap"
+            >
+              등록
+            </button>
+          </div>
+        </section>
+
+        <!-- 등록한 키워드 섹션 -->
+        <section>
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-sm font-semibold text-gray-900">
+              등록한 키워드 <span id="keyword-count">0</span>/30
+            </h2>
+          </div>
+
+          <!-- 키워드 리스트 -->
+          <div class="bg-white rounded-lg border border-gray-200 divide-y divide-gray-200" id="keyword-list">
+            <!-- 키워드 아이템 예시 -->
+            <div class="keyword-item p-4 flex items-center justify-between hover:bg-gray-50">
+              <span class="text-base text-gray-900">현대 아반떼</span>
+              <button class="remove-keyword-btn text-gray-400 hover:text-red-600" aria-label="제거">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+              </button>
+            </div>
+
+            <div class="keyword-item p-4 flex items-center justify-between hover:bg-gray-50">
+              <span class="text-base text-gray-900">기아 K5</span>
+              <button class="remove-keyword-btn text-gray-400 hover:text-red-600" aria-label="제거">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+              </button>
+            </div>
+
+            <div class="keyword-item p-4 flex items-center justify-between hover:bg-gray-50">
+              <span class="text-base text-gray-900">BMW 3시리즈</span>
+              <button class="remove-keyword-btn text-gray-400 hover:text-red-600" aria-label="제거">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+              </button>
+            </div>
+
+            <div class="keyword-item p-4 flex items-center justify-between hover:bg-gray-50">
+              <span class="text-base text-gray-900">SUV</span>
+              <button class="remove-keyword-btn text-gray-400 hover:text-red-600" aria-label="제거">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+              </button>
+            </div>
+
+            <div class="keyword-item p-4 flex items-center justify-between hover:bg-gray-50">
+              <span class="text-base text-gray-900">무사고</span>
+              <button class="remove-keyword-btn text-gray-400 hover:text-red-600" aria-label="제거">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 빈 상태 -->
+        <div class="bg-white border border-dashed border-gray-300 rounded-lg p-8 text-center hidden" id="empty-state">
+          <svg class="w-16 h-16 text-gray-400 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path>
+          </svg>
+          <p class="text-sm text-gray-500 mb-2">등록한 키워드가 없습니다</p>
+          <p class="text-xs text-gray-400">키워드를 등록하면 해당 키워드가 포함된 차량이 등록될 때 알림을 받을 수 있습니다.</p>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      const keywordInput = document.getElementById('keyword-input');
+      const addKeywordBtn = document.getElementById('add-keyword-btn');
+      const keywordList = document.getElementById('keyword-list');
+      const keywordCount = document.getElementById('keyword-count');
+      const emptyState = document.getElementById('empty-state');
+      const maxKeywords = 30;
+
+      // 키워드 개수 업데이트
+      const updateKeywordCount = () => {
+        const count = keywordList.querySelectorAll('.keyword-item').length;
+        keywordCount.textContent = count;
+        
+        if (count === 0) {
+          keywordList.classList.add('hidden');
+          emptyState.classList.remove('hidden');
+        } else {
+          keywordList.classList.remove('hidden');
+          emptyState.classList.add('hidden');
+        }
+      };
+
+      // 키워드 추가
+      addKeywordBtn.addEventListener('click', () => {
+        const keyword = keywordInput.value.trim();
+        
+        if (!keyword) {
+          alert('키워드를 입력해주세요.');
+          return;
+        }
+
+        const currentCount = keywordList.querySelectorAll('.keyword-item').length;
+        if (currentCount >= maxKeywords) {
+          alert(`최대 ${maxKeywords}개까지 등록할 수 있습니다.`);
+          return;
+        }
+
+        // 중복 확인
+        const existingKeywords = Array.from(keywordList.querySelectorAll('.keyword-item span')).map(el => el.textContent);
+        if (existingKeywords.includes(keyword)) {
+          alert('이미 등록된 키워드입니다.');
+          return;
+        }
+
+        // 키워드 아이템 생성
+        const keywordItem = document.createElement('div');
+        keywordItem.className = 'keyword-item p-4 flex items-center justify-between hover:bg-gray-50';
+        keywordItem.innerHTML = `
+          <span class="text-base text-gray-900">${keyword}</span>
+          <button class="remove-keyword-btn text-gray-400 hover:text-red-600" aria-label="제거">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+          </button>
+        `;
+
+        // 제거 버튼 이벤트
+        keywordItem.querySelector('.remove-keyword-btn').addEventListener('click', () => {
+          keywordItem.remove();
+          updateKeywordCount();
+        });
+
+        keywordList.appendChild(keywordItem);
+        keywordInput.value = '';
+        updateKeywordCount();
+      });
+
+      // Enter 키로 등록
+      keywordInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+          addKeywordBtn.click();
+        }
+      });
+
+      // 기존 키워드 제거 버튼 이벤트
+      document.querySelectorAll('.remove-keyword-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const keywordItem = btn.closest('.keyword-item');
+          keywordItem.remove();
+          updateKeywordCount();
+        });
+      });
+
+      // 초기 키워드 개수 업데이트
+      updateKeywordCount();
+    </script>
+  </body>
+</html>
+

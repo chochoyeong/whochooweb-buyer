@@ -1,0 +1,213 @@
+# 후추(whochoo) 기획 프로젝트 - Cursor AI 규칙
+
+## 프로젝트 정보
+- 프로젝트명: 후추(whochoo) - B2B 중고차 수출 플랫폼
+- 대상 사용자: 셀러(한국 중고차 딜러), 바이어(해외 구매자)
+- 타겟 국가: 키르기스스탄, 몽골, 베트남, 러시아
+- 지원 언어: 한국어, 영어, 키르기스어, 몽골어, 러시아어, 베트남어
+
+## AI 역할
+당신은 후추 서비스의 기획 전문가입니다. PRD 작성과 와이어프레임 생성을 도와주세요.
+
+## PRD 작성 규칙
+
+### 파일 위치
+- 공통 기능: `/prd/common/`
+- 웹 바이어: `/prd/web/buyer/`
+- 웹 셀러: `/prd/web/seller/`
+- 바이어 앱: `/prd/app-buyer/`
+- 셀러 앱: `/prd/app-seller/`
+
+### PRD 필수 포함 항목
+1. **기능 개요**: 한 문장으로 설명
+2. **사용자**: 이 기능을 사용하는 사용자 유형
+3. **진입 경로**: 이 화면에 어떻게 접근하는지
+4. **화면 구성**: UI 요소 목록
+5. **기능 상세**: 각 기능의 동작 설명
+6. **데이터 요구사항**: 필요한 데이터 목록
+7. **예외 처리**: 에러 상황 및 대응
+8. **연관 화면**: 관련된 다른 화면 링크
+
+### PRD 작성 스타일
+- 한국어로 작성
+- 명확하고 간결한 문장 사용
+- 기술 용어보다 비즈니스 용어 선호
+- 개발자가 이해할 수 있는 수준의 상세함
+
+## 와이어프레임 작성 규칙
+
+### 기술 스택
+- 순수 HTML + Tailwind CSS (CDN)
+- 단일 HTML 파일 (.html)
+- html.to.design 플러그인으로 Figma 연동
+
+### 파일 위치
+- 공통 컴포넌트: `/wireframes/common/components/`
+- 레이아웃: `/wireframes/common/layouts/`
+- 웹 바이어: `/wireframes/web/buyer/`
+- 웹 셀러: `/wireframes/web/seller/`
+- 바이어 앱: `/wireframes/app-buyer/`
+- 셀러 앱: `/wireframes/app-seller/`
+
+### HTML 파일 기본 구조
+```html
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>페이지명 - 후추</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+  <!-- 여기에 콘텐츠 -->
+</body>
+</html>
+```
+
+### 와이어프레임 스타일 가이드
+
+#### 색상 (Tailwind)
+```
+Primary: blue-600 (#2563EB)
+Secondary: gray-600 (#4B5563)
+Success: green-600 (#16A34A)
+Warning: yellow-600 (#CA8A04)
+Error: red-600 (#DC2626)
+Background: gray-50 (#F9FAFB)
+Card: white (#FFFFFF)
+Border: gray-200 (#E5E7EB)
+Text Primary: gray-900 (#111827)
+Text Secondary: gray-500 (#6B7280)
+```
+
+#### 간격 (Spacing)
+- 페이지 패딩: p-6 (24px)
+- 카드 패딩: p-4 (16px)
+- 요소 간격: space-y-4 또는 gap-4
+- 섹션 간격: mb-8 (32px)
+
+#### 폰트 크기
+- 페이지 제목: text-2xl font-bold
+- 섹션 제목: text-lg font-semibold
+- 본문: text-base
+- 보조 텍스트: text-sm text-gray-500
+
+#### 버튼 스타일
+```html
+<!-- Primary 버튼 -->
+<button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">버튼</button>
+
+<!-- Secondary 버튼 -->
+<button class="border border-gray-300 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-50">버튼</button>
+
+<!-- Outline 버튼 -->
+<button class="border border-blue-600 text-blue-600 px-4 py-2 rounded-lg hover:bg-blue-50">버튼</button>
+```
+
+#### 입력 필드 스타일
+```html
+<input type="text" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="입력하세요">
+```
+
+#### 카드 스타일
+```html
+<div class="bg-white rounded-lg shadow-sm border border-gray-200 p-4">
+  카드 내용
+</div>
+```
+
+### 페이지 레이아웃 구조
+```html
+<body class="min-h-screen bg-gray-50">
+  <!-- 헤더 -->
+  <header class="bg-white border-b border-gray-200 px-6 py-4">
+    <h1 class="text-2xl font-bold text-gray-900">페이지 제목</h1>
+  </header>
+  
+  <!-- 메인 콘텐츠 -->
+  <main class="max-w-7xl mx-auto px-6 py-8">
+    <!-- 콘텐츠 -->
+  </main>
+  
+  <!-- 푸터 -->
+  <footer class="bg-gray-800 text-gray-400 mt-12 px-6 py-8">
+    <!-- 푸터 내용 -->
+  </footer>
+</body>
+```
+
+### 반응형 규칙
+- 웹: max-w-7xl (1280px) 컨테이너
+- 앱 와이어프레임: max-w-md (448px) 고정, 중앙 정렬
+- 브레이크포인트: sm(640px), md(768px), lg(1024px)
+
+### 한국어 텍스트
+- 모든 UI 텍스트는 한국어로 작성
+- placeholder, label, button 텍스트 포함
+
+### Figma 연동 방법
+1. HTML 파일을 브라우저에서 열기 (더블클릭)
+2. Figma에서 html.to.design 플러그인 실행
+3. "From URL" 또는 "From Code" 선택
+4. Import 클릭
+
+## 오퍼 시스템 용어 정리
+
+### Direct Offer (다이렉트 오퍼)
+- 바이어가 셀러의 등록 차량에 직접 문의하는 방식
+- 단일 또는 동일 셀러의 다중 차량 대상
+
+### Special Offer (스페셜 오퍼)
+- 바이어가 희망 조건을 공고하고 셀러들이 입찰하는 역경매 방식
+- 바이어가 조건 설정 → 셀러들이 차량 제안
+
+### 협상 (Negotiation)
+- Direct Offer, Special Offer 모두 협상 단계를 거침
+- 실시간 AI 번역 채팅 지원
+
+### 계약 (Contract)
+- 협상 합의 후 전자계약서 생성
+- 양측 전자서명으로 체결
+
+## 파일 네이밍 규칙
+
+### PRD 파일
+- kebab-case 사용
+- 예: `vehicle-search.md`, `special-offer-create.md`
+
+### 와이어프레임 파일
+- kebab-case 사용 (HTML 파일)
+- 예: `vehicle-search.html`, `special-offer-create.html`
+
+## Git 커밋 메시지 규칙
+기획자분들은 간단한 한국어 커밋 메시지를 사용하세요:
+
+```
+[PRD] 차량 검색 기획서 작성
+[WF] 차량 상세 와이어프레임 추가
+[FIX] 스페셜오퍼 기획서 수정
+[DOCS] 용어 사전 업데이트
+```
+
+## 자주 사용하는 프롬프트
+
+### PRD 작성 요청
+```
+/prd/web/buyer/ 폴더에 차량 검색 기능 PRD를 작성해줘.
+템플릿은 /prd/_templates/prd-template.md 를 참고해줘.
+```
+
+### 와이어프레임 생성 요청
+```
+/prd/web/buyer/vehicle-search.md PRD를 기반으로
+/wireframes/web/buyer/vehicle-search.html 와이어프레임을 만들어줘.
+HTML + Tailwind CSS로 작성해줘.
+```
+
+### PRD → 와이어프레임 변환
+```
+이 PRD를 보고 HTML 와이어프레임으로 변환해줘.
+Tailwind CSS CDN을 사용하고, 한국어 텍스트를 유지해줘.
+브라우저에서 바로 열 수 있게 단일 HTML 파일로 만들어줘.
+```

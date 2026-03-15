@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>문의 관리 - 후추</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-gray-50">
+
+  <!-- 헤더 -->
+  <header class="bg-slate-950 text-white sticky top-0 z-50 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-6 py-4">
+      <div class="flex items-center justify-between gap-4">
+        <div class="flex items-center gap-6 min-w-0">
+          <a href="./main.html" class="flex items-center gap-2 font-bold text-white">
+            <span class="inline-flex w-8 h-8 rounded-lg bg-blue-600 items-center justify-center text-white">w</span>
+            <span class="text-xl tracking-tight">whochoo</span>
+          </a>
+
+          <nav class="hidden lg:flex items-center space-x-8">
+            <a href="./main.html" class="text-gray-200 hover:text-white">홈</a>
+            <a href="./special-offer.html" class="text-gray-200 hover:text-white">스페셜오퍼</a>
+            <a href="./inquiry-management.html" class="text-white font-semibold">문의 관리</a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <a href="#" class="hidden sm:inline-block text-gray-400 hover:text-white text-sm">Contact Us</a>
+          <div id="header-auth" class="flex items-center gap-2">
+            <button type="button" id="btn-login" class="bg-blue-600 text-white px-4 py-2 rounded-full hover:bg-blue-700 font-semibold text-sm">로그인</button>
+            <div id="header-logged-in" class="hidden items-center gap-2">
+              <button type="button" id="btn-notification" class="relative p-2 rounded-full text-white hover:bg-white/10 transition-colors" title="알림">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+                <span id="notification-badge" class="absolute -top-0.5 -right-0.5 w-4 h-4 bg-red-500 rounded-full text-[10px] text-white flex items-center justify-center font-bold">3</span>
+              </button>
+              <a href="./mypage.html" id="btn-profile" class="flex items-center gap-2 rounded-full focus:outline-none ring-2 ring-transparent hover:ring-white/50" title="마이페이지">
+                <span id="header-profile-img" class="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center text-white font-semibold text-sm border-2 border-white/40">U</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div id="notification-overlay" class="fixed inset-0 z-[100] hidden" aria-hidden="true">
+    <div class="absolute inset-0 bg-black/50" id="notification-overlay-backdrop"></div>
+    <div class="absolute top-20 right-4 sm:right-6 max-w-sm w-full bg-white rounded-xl shadow-xl border border-gray-200 overflow-hidden" id="notification-panel">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-gray-200 bg-gray-50">
+        <h3 class="font-semibold text-gray-900">알림</h3>
+        <button type="button" id="notification-close" class="p-1 rounded-lg text-gray-500 hover:bg-gray-200 hover:text-gray-700">&times;</button>
+      </div>
+      <ul class="max-h-80 overflow-y-auto">
+        <li class="px-4 py-3 border-b border-gray-100 hover:bg-gray-50"><p class="text-sm font-medium text-gray-900">스페셜오퍼 입찰이 도착했어요</p><p class="text-xs text-gray-500 mt-0.5">SO-2026-001 · 방금 전</p></li>
+        <li class="px-4 py-3 border-b border-gray-100 hover:bg-gray-50"><p class="text-sm font-medium text-gray-900">문의 답변이 도착했어요</p><p class="text-xs text-gray-500 mt-0.5">현대 쏘나타 문의 · 1시간 전</p></li>
+        <li class="px-4 py-3 border-b border-gray-100 hover:bg-gray-50"><p class="text-sm font-medium text-gray-900">관심 차량 가격이 변경되었어요</p><p class="text-xs text-gray-500 mt-0.5">기아 K5 · 3시간 전</p></li>
+        <li class="px-4 py-3 hover:bg-gray-50"><p class="text-sm font-medium text-gray-900">새로운 매물이 등록되었어요</p><p class="text-xs text-gray-500 mt-0.5">찜한 조건과 유사 · 어제</p></li>
+      </ul>
+      <div class="px-4 py-2 border-t border-gray-200 bg-gray-50"><a href="#" class="text-sm text-blue-600 hover:text-blue-700 font-medium">알림 전체 보기</a></div>
+    </div>
+  </div>
+
+  <!-- 상단 타이틀 / 검색 / 필터 -->
+  <section class="bg-white border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-6 py-6 space-y-4">
+      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
+        <div>
+          <h1 class="text-2xl font-bold text-gray-900">문의 관리</h1>
+          <p class="mt-2 text-sm text-gray-500">
+            셀러와 나눈 모든 채팅과 거래 상태를 한 눈에 확인합니다.
+          </p>
+        </div>
+        <div class="w-full lg:max-w-md">
+          <div class="relative">
+            <input
+              type="text"
+              placeholder="셀러명, 차량명, 오퍼 ID로 검색"
+              class="w-full border border-gray-300 rounded-lg pl-10 pr-4 py-2.5 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            >
+            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">🔍</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="bg-gray-100 p-1 rounded-xl inline-flex">
+            <button class="px-3 py-1.5 rounded-lg bg-white shadow-sm border border-gray-200 text-xs font-semibold text-gray-900">전체</button>
+            <button class="px-3 py-1.5 rounded-lg text-xs font-semibold text-gray-500 hover:text-gray-900">입찰/협상 중</button>
+            <button class="px-3 py-1.5 rounded-lg text-xs font-semibold text-gray-500 hover:text-gray-900">계약/운송 중</button>
+            <button class="px-3 py-1.5 rounded-lg text-xs font-semibold text-gray-500 hover:text-gray-900">완료/취소</button>
+          </div>
+          <span class="text-xs text-gray-400">|</span>
+          <button class="text-xs text-gray-500 hover:text-gray-800">미읽음만 보기</button>
+        </div>
+        <div class="flex items-center gap-2">
+          <p class="text-sm text-gray-500">
+            대화 <span class="font-semibold text-gray-900">8</span>개
+          </p>
+          <select class="border border-gray-300 rounded-lg px-3 py-1.5 text-xs">
+            <option>최근 메세지순</option>
+            <option>미읽음 우선</option>
+            <option>거래 상태순</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 메인: 채팅 리스트 + 채팅창 -->
+  <main class="max-w-7xl mx-auto px-6 py-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+      <!-- 채팅 리스트 (좌측: 좁게) -->
+      <section class="lg:col-span-4">
+        <div class="bg-white rounded-lg shadow-sm border border-gray-200 divide-y divide-gray-100">
+
+          <!-- 1. 입찰/협상 중 예시 -->
+          <button
+            class="chat-item w-full text-left px-4 py-4 hover:bg-blue-50 flex gap-3 bg-blue-50 border-l-4 border-blue-600"
+            data-seller="홍길동 모터스"
+            data-status-label="입찰 중"
+            data-status-badge-class="bg-blue-100 text-blue-700"
+            data-tag="Special Offer #SO-2026-001"
+            data-vehicle="2022 현대 소나타 DN8 · 2.0 프리미엄 · 흰색 · 35,000km"
+            data-time="5분 전"
+          >
+            <div class="w-14 h-14 rounded-md bg-gray-100 flex-shrink-0 overflow-hidden flex items-center justify-center text-gray-400 text-xs">
+              이미지
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2 min-w-0">
+                  <p class="text-sm font-semibold text-gray-900 truncate">
+                    홍길동 모터스
+                  </p>
+                  <span class="text-xs bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full">입찰 중</span>
+                  <span class="text-xs bg-slate-100 text-slate-700 px-2 py-0.5 rounded-full">Special Offer #SO-2026-001</span>
+                </div>
+                <p class="text-xs text-gray-400 whitespace-nowrap">5분 전</p>
+              </div>
+              <p class="mt-1 text-xs text-gray-500 truncate">
+                차량: 2022 현대 소나타 DN8 · 2.0 프리미엄 · 흰색 · 35,000km
+              </p>
+              <p class="mt-1 text-sm text-gray-700 line-clamp-1">
+                셀러: 가격은 FOB 기준 18,500달러로 제안드립니다. 선적 일정은 3주 이내 가능합니다. 확인 부탁드립니다.
+              </p>
+            </div>
+            <div class="flex flex-col items-end justify-between">
+              <span class="inline-flex items-center justify-center min-w-[24px] h-6 rounded-full bg-blue-600 text-white text-xs font-semibold">
+                3
+              </span>
+              <span class="mt-2 text-xs text-blue-700">새 메세지</span>
+            </div>
+          </button>
+
+          <!-- 2. 계약/운송 중 예시 -->
+          <button
+            class="chat-item w-full text-left px-4 py-4 hover:bg-gray-50 flex gap-3"
+            data-seller="ABC Export"
+            data-status-label="계약 중"
+            data-status-badge-class="bg-indigo-100 text-indigo-700"
+            data-tag="Vehicle #V-58421"
+            data-vehicle="2021 기아 K5 DL3 · 2.0 시그니처 · 검정 · 42,000km"
+            data-time="어제"
+          >
+            <div class="w-14 h-14 rounded-md bg-gray-100 flex-shrink-0 overflow-hidden flex items-center justify-center text-gray-400 text-xs">
+              이미지
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2 min-w-0">
+                  <p class="text-sm font-semibold text-gray-900 truncate">
+                    ABC Export
+                  </p>
+                  <span class="text-xs bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded-full">계약 중</span>
+                  <span class="text-xs bg-slate-100 text-slate-700 px-2 py-0.5 rounded-full">Vehicle #V-58421</span>
+                </div>
+                <p class="text-xs text-gray-400 whitespace-nowrap">어제</p>
+              </div>
+              <p class="mt-1 text-xs text-gray-500 truncate">
+                차량: 2021 기아 K5 DL3 · 2.0 시그니처 · 검정 · 42,000km
+              </p>
+              <p class="mt-1 text-sm text-gray-700 line-clamp-1">
+                바이어(나): 전자계약서에 서명 완료했습니다. 선적 서류 공유 부탁드립니다.
+              </p>
+            </div>
+            <div class="flex flex-col items-end justify-between">
+              <span class="inline-flex items-center justify-center min-w-[24px] h-6 rounded-full bg-gray-200 text-gray-700 text-xs font-semibold">
+                0
+              </span>
+              <span class="mt-2 text-xs text-gray-400">모든 메세지 읽음</span>
+            </div>
+          </button>
+
+          <!-- 3. 완료/취소 예시 -->
+          <button
+            class="chat-item w-full text-left px-4 py-4 hover:bg-gray-50 flex gap-3"
+            data-seller="Global Auto"
+            data-status-label="거래 완료"
+            data-status-badge-class="bg-green-100 text-green-700"
+            data-tag="Vehicle #V-57410"
+            data-vehicle="2019 Toyota Prius · 하이브리드 · 65,000km"
+            data-time="3일 전"
+          >
+            <div class="w-14 h-14 rounded-md bg-gray-100 flex-shrink-0 overflow-hidden flex items-center justify-center text-gray-400 text-xs">
+              이미지
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2 min-w-0">
+                  <p class="text-sm font-semibold text-gray-900 truncate">
+                    Global Auto
+                  </p>
+                  <span class="text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded-full">거래 완료</span>
+                  <span class="text-xs bg-slate-100 text-slate-700 px-2 py-0.5 rounded-full">Vehicle #V-57410</span>
+                </div>
+                <p class="text-xs text-gray-400 whitespace-nowrap">3일 전</p>
+              </div>
+              <p class="mt-1 text-xs text-gray-500 truncate">
+                차량: 2019 Toyota Prius · 하이브리드 · 65,000km
+              </p>
+              <p class="mt-1 text-sm text-gray-700 line-clamp-1">
+                시스템: 거래가 완료되었습니다. 셀러 평가를 남겨주세요.
+              </p>
+            </div>
+          </button>
+
+          <button
+            class="chat-item w-full text-left px-4 py-4 hover:bg-gray-50 flex gap-3"
+            data-seller="XYZ Motors"
+            data-status-label="오퍼 취소"
+            data-status-badge-class="bg-red-100 text-red-700"
+            data-tag="Special Offer #SO-2025-112"
+            data-vehicle="다수 매물 · 오퍼 취소 사유: 조건 변경"
+            data-time="1주 전"
+          >
+            <div class="w-14 h-14 rounded-md bg-gray-100 flex-shrink-0 overflow-hidden flex items-center justify-center text-gray-400 text-xs">
+              이미지
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2 min-w-0">
+                  <p class="text-sm font-semibold text-gray-900 truncate">
+                    XYZ Motors
+                  </p>
+                  <span class="text-xs bg-red-100 text-red-700 px-2 py-0.5 rounded-full">오퍼 취소</span>
+                  <span class="text-xs bg-slate-100 text-slate-700 px-2 py-0.5 rounded-full">Special Offer #SO-2025-112</span>
+                </div>
+                <p class="text-xs text-gray-400 whitespace-nowrap">1주 전</p>
+              </div>
+              <p class="mt-1 text-xs text-gray-500 truncate">
+                차량: 다수 매물 · 오퍼 취소 사유: 조건 변경
+              </p>
+              <p class="mt-1 text-sm text-gray-700 line-clamp-1">
+                시스템: 바이어가 스페셜오퍼를 취소했습니다. 이 대화는 조회만 가능합니다.
+              </p>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- 우측 패널: 채팅방 (우측: 넓게) -->
+      <aside class="lg:col-span-8">
+        <section class="bg-white rounded-lg shadow-sm border border-gray-200 flex flex-col h-[540px]">
+          <!-- 채팅방 헤더 -->
+          <div class="px-4 py-3 border-b border-gray-200 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-14 h-14 rounded-md bg-gray-100 flex-shrink-0 overflow-hidden flex items-center justify-center text-gray-400 text-xs">
+                이미지
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 min-w-0">
+                  <p id="chat-seller" class="text-sm font-semibold text-gray-900 truncate">
+                    홍길동 모터스
+                  </p>
+                  <span id="chat-status-badge" class="text-xs bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full">
+                    입찰 중
+                  </span>
+                </div>
+                <p id="chat-tag" class="mt-1 text-xs text-gray-500 truncate">
+                  Special Offer #SO-2026-001
+                </p>
+                <p id="chat-vehicle" class="mt-0.5 text-xs text-gray-400 truncate">
+                  2022 현대 소나타 DN8 · 2.0 프리미엄 · 흰색 · 35,000km
+                </p>
+              </div>
+            </div>
+            <p id="chat-time" class="text-xs text-gray-400 whitespace-nowrap">5분 전</p>
+          </div>
+
+          <!-- 채팅 메시지 영역 -->
+          <div class="flex-1 px-4 py-3 space-y-3 overflow-y-auto bg-gray-50">
+            <div class="flex justify-start">
+              <div class="max-w-[75%] bg-white border border-gray-200 rounded-2xl px-3 py-2">
+                <p class="text-xs text-gray-500 mb-1">셀러</p>
+                <p class="text-sm text-gray-800">
+                  안녕하세요, 요청하신 조건에 맞는 소나타 차량 제안드립니다. 가격은 FOB 기준 18,500달러입니다.
+                </p>
+              </div>
+            </div>
+            <div class="flex justify-end">
+              <div class="max-w-[75%] bg-blue-600 text-white rounded-2xl px-3 py-2">
+                <p class="text-xs opacity-80 mb-1">나</p>
+                <p class="text-sm">
+                  안녕하세요. 주행거리 3만 km 이하 차량만 가능할까요? 그리고 흰색 색상만 보고 있습니다.
+                </p>
+              </div>
+            </div>
+            <div class="flex justify-start">
+              <div class="max-w-[75%] bg-white border border-gray-200 rounded-2xl px-3 py-2">
+                <p class="text-xs text-gray-500 mb-1">셀러</p>
+                <p class="text-sm text-gray-800">
+                  네, 28,000km 차량이 하나 있습니다. 사고 이력 없고, 성능점검 기록도 공유 가능합니다.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 입력 영역 (와이어프레임용 비활성) -->
+          <div class="px-4 py-3 border-t border-gray-200 bg-white">
+            <div class="flex items-center gap-2">
+              <button type="button" class="shrink-0 p-2 rounded-lg border border-gray-300 text-gray-500 hover:bg-gray-50 hover:border-gray-400 transition-colors" title="첨부파일">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"/>
+                </svg>
+              </button>
+              <input
+                type="text"
+                disabled
+                placeholder="메세지를 입력하세요 (와이어프레임)"
+                class="flex-1 border border-gray-300 rounded-lg px-3 py-2 text-sm text-gray-400 bg-gray-50"
+              >
+              <button class="bg-blue-600/60 text-white px-4 py-2 rounded-lg text-sm cursor-not-allowed">
+                전송
+              </button>
+            </div>
+          </div>
+        </section>
+
+      </aside>
+    </div>
+  </main>
+
+  <footer class="bg-gray-800 text-gray-400 mt-16">
+    <div class="max-w-7xl mx-auto px-6 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div>
+          <h4 class="text-white font-semibold mb-4">서비스 정보</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#" class="hover:text-white">회사 소개</a></li>
+            <li><a href="#" class="hover:text-white">서비스 안내</a></li>
+            <li><a href="#" class="hover:text-white">자주 하는 질문</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-white font-semibold mb-4">이용약관</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#" class="hover:text-white">개인정보처리방침</a></li>
+            <li><a href="#" class="hover:text-white">서비스 이용약관</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-white font-semibold mb-4">고객센터</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#" class="hover:text-white">1:1 문의</a></li>
+            <li><a href="#" class="hover:text-white">공지사항</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-white font-semibold text-xl mb-4">🌶️ 후추</h4>
+          <p class="text-sm">
+            B2B 중고차 수출 플랫폼<br>
+            신뢰할 수 있는 글로벌 거래
+          </p>
+        </div>
+      </div>
+      <div class="border-t border-gray-700 mt-8 pt-8 text-sm text-center">
+        © 2025 whochoo. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // 좌측 채팅방 목록 클릭 시 우측 채팅 헤더 정보 업데이트
+    const chatItems = document.querySelectorAll('.chat-item');
+    const sellerEl = document.getElementById('chat-seller');
+    const statusBadgeEl = document.getElementById('chat-status-badge');
+    const tagEl = document.getElementById('chat-tag');
+    const vehicleEl = document.getElementById('chat-vehicle');
+    const timeEl = document.getElementById('chat-time');
+
+    function selectChat(item) {
+      chatItems.forEach((btn) => {
+        btn.classList.remove('bg-blue-50', 'border-l-4', 'border-blue-600');
+      });
+      item.classList.add('bg-blue-50', 'border-l-4', 'border-blue-600');
+
+      sellerEl.textContent = item.getAttribute('data-seller') || '';
+      statusBadgeEl.textContent = item.getAttribute('data-status-label') || '';
+
+      const badgeClass = item.getAttribute('data-status-badge-class') || '';
+      statusBadgeEl.className = 'text-xs px-2 py-0.5 rounded-full ' + badgeClass;
+
+      tagEl.textContent = item.getAttribute('data-tag') || '';
+      vehicleEl.textContent = item.getAttribute('data-vehicle') || '';
+      timeEl.textContent = item.getAttribute('data-time') || '';
+    }
+
+    chatItems.forEach((item) => {
+      item.addEventListener('click', () => selectChat(item));
+    });
+
+    if (chatItems.length > 0) {
+      selectChat(chatItems[0]);
+    }
+  </script>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = 'whochoo_buyer_logged_in';
+      var btnLogin = document.getElementById('btn-login');
+      var headerLoggedIn = document.getElementById('header-logged-in');
+      var btnNotification = document.getElementById('btn-notification');
+      var overlay = document.getElementById('notification-overlay');
+      var overlayBackdrop = document.getElementById('notification-overlay-backdrop');
+      var btnClose = document.getElementById('notification-close');
+      function isLoggedIn() { return localStorage.getItem(STORAGE_KEY) === '1'; }
+      function setLoggedIn(value) {
+        if (value) {
+          localStorage.setItem(STORAGE_KEY, '1');
+          if (btnLogin) btnLogin.classList.add('hidden');
+          if (headerLoggedIn) { headerLoggedIn.classList.remove('hidden'); headerLoggedIn.classList.add('flex'); }
+        } else {
+          localStorage.removeItem(STORAGE_KEY);
+          if (btnLogin) btnLogin.classList.remove('hidden');
+          if (headerLoggedIn) { headerLoggedIn.classList.add('hidden'); headerLoggedIn.classList.remove('flex'); }
+        }
+      }
+      function showNotificationPanel() { if (overlay) { overlay.classList.remove('hidden'); overlay.setAttribute('aria-hidden', 'false'); } }
+      function hideNotificationPanel() { if (overlay) { overlay.classList.add('hidden'); overlay.setAttribute('aria-hidden', 'true'); } }
+      if (btnLogin) btnLogin.addEventListener('click', function (e) { e.preventDefault(); setLoggedIn(true); });
+      if (btnNotification) btnNotification.addEventListener('click', showNotificationPanel);
+      if (overlayBackdrop) overlayBackdrop.addEventListener('click', hideNotificationPanel);
+      if (btnClose) btnClose.addEventListener('click', hideNotificationPanel);
+      if (isLoggedIn()) setLoggedIn(true);
+    })();
+  </script>
+
+</body>
+</html>
+

@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>스페셜오퍼 생성 - 후추</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-gray-50">
+
+  <!-- ============================================ -->
+  <!-- 헤더 -->
+  <!-- ============================================ -->
+  <header class="bg-slate-950 text-white sticky top-0 z-50 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-6 py-4">
+      <div class="flex items-center justify-between gap-4">
+        <div class="flex items-center gap-6 min-w-0">
+          <a href="./main.html" class="flex items-center gap-2 font-bold text-white">
+            <span class="inline-flex w-8 h-8 rounded-lg bg-blue-600 items-center justify-center text-white">w</span>
+            <span class="text-xl tracking-tight">whochoo</span>
+          </a>
+
+          <nav class="hidden lg:flex items-center space-x-8">
+            <a href="./main.html" class="text-gray-200 hover:text-white">홈</a>
+            <a href="./special-offer.html" class="text-white font-semibold">스페셜오퍼</a>
+            <a href="./inquiry-management.html" class="text-gray-200 hover:text-white">문의 관리</a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <a href="#" class="hidden sm:inline-block text-gray-400 hover:text-white text-sm">Contact Us</a>
+          <div id="header-auth" class="flex items-center gap-2">
+            <button type="button" id="btn-login" class="bg-blue-600 text-white px-4 py-2 rounded-full hover:bg-blue-700 font-semibold text-sm">로그인</button>
+            <div id="header-logged-in" class="hidden items-center gap-2">
+              <button type="button" id="btn-notification" class="relative p-2 rounded-full text-white hover:bg-white/10 transition-colors" title="알림">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+                <span id="notification-badge" class="absolute -top-0.5 -right-0.5 w-4 h-4 bg-red-500 rounded-full text-[10px] text-white flex items-center justify-center font-bold">3</span>
+              </button>
+              <a href="./mypage.html" id="btn-profile" class="flex items-center gap-2 rounded-full focus:outline-none ring-2 ring-transparent hover:ring-white/50" title="마이페이지">
+                <span id="header-profile-img" class="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center text-white font-semibold text-sm border-2 border-white/40">U</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div id="notification-overlay" class="fixed inset-0 z-[100] hidden" aria-hidden="true">
+    <div class="absolute inset-0 bg-black/50" id="notification-overlay-backdrop"></div>
+    <div class="absolute top-20 right-4 sm:right-6 max-w-sm w-full bg-white rounded-xl shadow-xl border border-gray-200 overflow-hidden" id="notification-panel">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-gray-200 bg-gray-50">
+        <h3 class="font-semibold text-gray-900">알림</h3>
+        <button type="button" id="notification-close" class="p-1 rounded-lg text-gray-500 hover:bg-gray-200 hover:text-gray-700">&times;</button>
+      </div>
+      <ul class="max-h-80 overflow-y-auto">
+        <li class="px-4 py-3 border-b border-gray-100 hover:bg-gray-50"><p class="text-sm font-medium text-gray-900">스페셜오퍼 입찰이 도착했어요</p><p class="text-xs text-gray-500 mt-0.5">SO-2026-001 · 방금 전</p></li>
+        <li class="px-4 py-3 border-b border-gray-100 hover:bg-gray-50"><p class="text-sm font-medium text-gray-900">문의 답변이 도착했어요</p><p class="text-xs text-gray-500 mt-0.5">현대 쏘나타 문의 · 1시간 전</p></li>
+        <li class="px-4 py-3 border-b border-gray-100 hover:bg-gray-50"><p class="text-sm font-medium text-gray-900">관심 차량 가격이 변경되었어요</p><p class="text-xs text-gray-500 mt-0.5">기아 K5 · 3시간 전</p></li>
+        <li class="px-4 py-3 hover:bg-gray-50"><p class="text-sm font-medium text-gray-900">새로운 매물이 등록되었어요</p><p class="text-xs text-gray-500 mt-0.5">찜한 조건과 유사 · 어제</p></li>
+      </ul>
+      <div class="px-4 py-2 border-t border-gray-200 bg-gray-50"><a href="#" class="text-sm text-blue-600 hover:text-blue-700 font-medium">알림 전체 보기</a></div>
+    </div>
+  </div>
+
+  <!-- 상단 타이틀 -->
+  <section class="bg-white border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-6 py-8">
+      <div class="flex items-center gap-3">
+        <a href="./special-offer.html" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-gray-300 text-gray-600 hover:bg-gray-50">
+          ←
+        </a>
+        <div>
+          <h1 class="text-2xl font-bold text-gray-900">스페셜 오퍼 생성</h1>
+          <p class="mt-1 text-sm text-gray-500">원하는 차량 조건을 공고하면 셀러들이 입찰로 제안합니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="max-w-7xl mx-auto px-6 py-8">
+    <section class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+      <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-8">
+        <div class="flex-1 space-y-8">
+          <p class="text-sm text-gray-500">
+            공고 내용은 자동 번역을 지원합니다. 아래 단계별로 조건을 입력하세요.
+          </p>
+
+          <!-- 1. 차량 브랜드 선택 -->
+          <div class="border-b border-gray-200 pb-6">
+            <h2 class="text-lg font-semibold text-gray-900 mb-1">1. 차량 브랜드 선택</h2>
+            <p class="text-sm text-gray-500 mb-4">큰 카테고리 안에서 브랜드를 선택하세요. (다중 선택 가능)</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <p class="text-sm font-medium text-gray-700 mb-2">한국 브랜드</p>
+                <div class="flex flex-wrap gap-2">
+                  <label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" class="rounded border-gray-300"> 현대</label>
+                  <label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" class="rounded border-gray-300"> 기아</label>
+                  <label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" class="rounded border-gray-300"> 쉐보레</label>
+                  <label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" class="rounded border-gray-300"> 제네시스</label>
+                  <label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" class="rounded border-gray-300"> 쌍용</label>
+                  <label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" class="rounded border-gray-300"> KG모빌리티</label>
+                </div>
+              </div>
+              <div>
+                <p class="text-sm font-medium text-gray-700 mb-2">글로벌 브랜드</p>
+                <div class="flex flex-wrap gap-2">
+                  <label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" class="rounded border-gray-300"> BMW</label>
+                  <label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" class="rounded border-gray-300"> 벤츠</label>
+                  <label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" class="rounded border-gray-300"> 토요타</label>
+                  <label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" class="rounded border-gray-300"> 폭스바겐</label>
+                  <label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" class="rounded border-gray-300"> 기타</label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. 차종 선택 -->
+          <div class="border-b border-gray-200 pb-6">
+            <h2 class="text-lg font-semibold text-gray-900 mb-1">2. 차종 선택</h2>
+            <p class="text-sm text-gray-500 mb-4">하나만 선택 가능합니다.</p>
+            <div class="flex flex-wrap gap-2">
+              <label class="inline-flex items-center gap-2 cursor-pointer"><input type="radio" name="bodyType" class="border-gray-300"> 경차</label>
+              <label class="inline-flex items-center gap-2 cursor-pointer"><input type="radio" name="bodyType" class="border-gray-300"> 소형차</label>
+              <label class="inline-flex items-center gap-2 cursor-pointer"><input type="radio" name="bodyType" class="border-gray-300"> 준중형</label>
+              <label class="inline-flex items-center gap-2 cursor-pointer"><input type="radio" name="bodyType" class="border-gray-300"> 중형</label>
+              <label class="inline-flex items-center gap-2 cursor-pointer"><input type="radio" name="bodyType" class="border-gray-300"> 대형</label>
+              <label class="inline-flex items-center gap-2 cursor-pointer"><input type="radio" name="bodyType" class="border-gray-300"> SUV</label>
+              <label class="inline-flex items-center gap-2 cursor-pointer"><input type="radio" name="bodyType" class="border-gray-300"> 스포츠카</label>
+              <label class="inline-flex items-center gap-2 cursor-pointer"><input type="radio" name="bodyType" class="border-gray-300"> 벤/RV</label>
+            </div>
+          </div>
+
+          <!-- 3. 차량 모델 선택 -->
+          <div class="border-b border-gray-200 pb-6">
+            <h2 class="text-lg font-semibold text-gray-900 mb-1">3. 차량 모델 선택</h2>
+            <p class="text-sm text-gray-500 mb-4">선택한 브랜드·차종에 해당하는 모델을 고른 뒤, 세부 모델을 선택하세요.</p>
+            <div class="space-y-3">
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">차량 모델</label>
+                <select id="vehicle-model" class="w-full border border-gray-300 rounded-lg px-4 py-2">
+                  <option value="">브랜드·차종을 먼저 선택하세요</option>
+                  <option value="ioniq6">아이오닉 6 (중형)</option>
+                  <option value="sonata">쏘나타 (중형)</option>
+                  <option value="k5">K5 (중형)</option>
+                  <option value="sportage">스포티지 (SUV)</option>
+                  <option value="tucson">투싼 (SUV)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">세부 모델</label>
+                <select id="vehicle-submodel" class="w-full border border-gray-300 rounded-lg px-4 py-2 bg-gray-100" disabled>
+                  <option value="">먼저 차량 모델을 선택하세요</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. 세부 정보 입력 -->
+          <div class="border-b border-gray-200 pb-6">
+            <h2 class="text-lg font-semibold text-gray-900 mb-1">4. 세부 정보 입력</h2>
+            <p class="text-sm text-gray-500 mb-4">등급, 연식, 주행거리, 가격, 사고이력, 연료, 색상 등 (다중·전체 선택 가능)</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">등급</label>
+                <select id="grade-select" class="w-full border border-gray-300 rounded-lg px-4 py-2 bg-gray-100" disabled>
+                  <option value="">세부 모델을 먼저 선택하세요</option>
+                </select>
+              </div>
+              <div class="md:col-span-2">
+                <label class="block text-sm font-medium text-gray-700 mb-2">연식 범위</label>
+                <div class="space-y-2">
+                  <div class="relative h-8 flex items-center" id="year-range-container">
+                    <div class="absolute top-1/2 left-0 w-full h-2 -translate-y-1/2 rounded-full bg-gray-200"></div>
+                    <div class="absolute top-1/2 left-0 h-2 -translate-y-1/2 rounded-full bg-blue-600 pointer-events-none transition-[left,width] duration-100" id="year-range-fill"></div>
+                    <input type="range" id="year-min" min="2015" max="2026" value="2020" class="year-range-input absolute top-1/2 left-0 w-full h-2 -translate-y-1/2 appearance-none bg-transparent pointer-events-none [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-5 [&::-webkit-slider-thumb]:h-5 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-blue-600 [&::-webkit-slider-thumb]:cursor-pointer [&::-webkit-slider-thumb]:border-0 [&::-webkit-slider-runnable-track]:bg-transparent [&::-webkit-slider-runnable-track]:h-2 [&::-moz-range-thumb]:w-5 [&::-moz-range-thumb]:h-5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-blue-600 [&::-moz-range-thumb]:cursor-pointer [&::-moz-range-thumb]:border-0 [&::-moz-range-track]:bg-transparent">
+                    <input type="range" id="year-max" min="2015" max="2026" value="2024" class="year-range-input absolute top-1/2 left-0 w-full h-2 -translate-y-1/2 appearance-none bg-transparent pointer-events-none [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-5 [&::-webkit-slider-thumb]:h-5 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-blue-600 [&::-webkit-slider-thumb]:cursor-pointer [&::-webkit-slider-thumb]:border-0 [&::-webkit-slider-runnable-track]:bg-transparent [&::-webkit-slider-runnable-track]:h-2 [&::-moz-range-thumb]:w-5 [&::-moz-range-thumb]:h-5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-blue-600 [&::-moz-range-thumb]:cursor-pointer [&::-moz-range-thumb]:border-0 [&::-moz-range-track]:bg-transparent">
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <input type="number" id="year-min-input" min="2015" max="2026" value="2020" class="w-24 border border-gray-300 rounded-lg px-3 py-2 text-center">
+                    <span class="text-gray-400">~</span>
+                    <input type="number" id="year-max-input" min="2015" max="2026" value="2024" class="w-24 border border-gray-300 rounded-lg px-3 py-2 text-center">
+                    <span class="text-sm text-gray-500">년</span>
+                  </div>
+                </div>
+              </div>
+              <div class="md:col-span-2">
+                <label class="block text-sm font-medium text-gray-700 mb-2">최대 주행거리 (km)</label>
+                <div class="space-y-2">
+                  <input type="range" id="mileage-slider" min="0" max="200000" value="50000" step="5000" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-blue-600">
+                  <div class="flex items-center gap-2">
+                    <input type="number" id="mileage-input" min="0" max="500000" value="50000" step="1000" class="w-32 border border-gray-300 rounded-lg px-3 py-2">
+                    <span class="text-sm text-gray-500">km</span>
+                  </div>
+                </div>
+              </div>
+              <div class="md:col-span-2">
+                <label class="block text-sm font-medium text-gray-700 mb-2">최대 가격 (통화)</label>
+                <div class="space-y-2">
+                  <input type="range" id="price-slider" min="0" max="50000" value="25000" step="1000" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-blue-600">
+                  <div class="flex items-center gap-2">
+                    <select id="price-currency" class="border border-gray-300 rounded-lg px-3 py-2"><option>USD</option><option>KRW</option></select>
+                    <input type="number" id="price-input" min="0" value="25000" step="1000" class="w-32 border border-gray-300 rounded-lg px-3 py-2">
+                  </div>
+                </div>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">사고 이력</label>
+                <select class="w-full border border-gray-300 rounded-lg px-4 py-2">
+                  <option>전체</option>
+                  <option>무사고만</option>
+                  <option>사고 이력 있음 포함</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">연료 타입</label>
+                <div class="flex flex-wrap gap-2">
+                  <label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" class="rounded border-gray-300"> 가솔린</label>
+                  <label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" class="rounded border-gray-300"> 디젤</label>
+                  <label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" class="rounded border-gray-300"> 하이브리드</label>
+                  <label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" class="rounded border-gray-300"> 전기</label>
+                </div>
+              </div>
+              <div class="md:col-span-2">
+                <label class="block text-sm font-medium text-gray-700 mb-2">외장 색상</label>
+                <div class="flex flex-wrap gap-2">
+                  <label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" class="rounded border-gray-300"> 블랙</label>
+                  <label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" class="rounded border-gray-300"> 화이트</label>
+                  <label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" class="rounded border-gray-300"> 실버</label>
+                  <label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" class="rounded border-gray-300"> 펄</label>
+                  <label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" class="rounded border-gray-300"> 그레이</label>
+                  <label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" class="rounded border-gray-300"> 레드</label>
+                  <label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" class="rounded border-gray-300"> 블루</label>
+                  <label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" class="rounded border-gray-300"> 오렌지</label>
+                  <label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" class="rounded border-gray-300"> 브라운</label>
+                  <label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" class="rounded border-gray-300"> 그린</label>
+                  <label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" class="rounded border-gray-300"> 옐로우</label>
+                  <label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" class="rounded border-gray-300"> 퍼플</label>
+                  <label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" class="rounded border-gray-300"> 기타</label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. 필수 포함 옵션 선택 -->
+          <div class="border-b border-gray-200 pb-6">
+            <h2 class="text-lg font-semibold text-gray-900 mb-1">5. 필수 포함 옵션 선택</h2>
+            <p class="text-sm text-gray-500 mb-4">카테고리를 눌러 펼친 뒤 옵션을 선택하세요. 다중 선택 가능합니다.</p>
+            <div class="space-y-2">
+              <!-- 외관/내장 -->
+              <details class="option-category group bg-white border border-gray-200 rounded-lg overflow-hidden">
+                <summary class="flex items-center justify-between px-4 py-3 cursor-pointer list-none font-medium text-gray-900 hover:bg-gray-50 [&::-webkit-details-marker]:hidden">
+                  <span>외관/내장</span>
+                  <svg class="w-5 h-5 text-gray-500 transition-transform group-open:rotate-180 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                </summary>
+                <div class="px-4 pb-4 pt-1 border-t border-gray-100">
+                  <div class="flex flex-wrap gap-2">
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> ECM 룸미러</label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> 헤드램프(HID)</label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> 헤드램프(LED)</label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> 고스트 도어 클로징</label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> 루프랙</label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> 선루프(일반)</label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> 알루미늄 휠</label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> 전동조절 스티어링 휠</label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> 전동접이 사이드미러</label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> 파워 도어락</label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> 파워 윈도우</label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> 파워 전동 트렁크</label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> 파워 스티어링 휠</label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> 패들 시프트</label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> 열선 스티어링</label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> 스티어링 휠 리모컨</label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> 엠비언트라이트</label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> 파노라마썬루프</label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> 하이빔어시스트</label>
+                  </div>
+                </div>
+              </details>
+              <!-- 안전 -->
+              <details class="option-category group bg-white border border-gray-200 rounded-lg overflow-hidden">
+                <summary class="flex items-center justify-between px-4 py-3 cursor-pointer list-none font-medium text-gray-900 hover:bg-gray-50 [&::-webkit-details-marker]:hidden">
+                  <span>안전</span>
+                  <svg class="w-5 h-5 text-gray-500 transition-transform group-open:rotate-180 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                </summary>
+                <div class="px-4 pb-4 pt-1 border-t border-gray-100">
+                  <div class="flex flex-wrap gap-2">
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> 브레이크 잠김 방지(ABS)</label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> 전자제어 서스펜션(ECS)</label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> 차체자세 제어장치(ESC)</label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> 차선이탈 경보 시스템 (LDWS)</label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> 미끄럼 방지 (TCS)</label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> 타이어 공기압센서(TPMS)</label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> 주차감지센서</label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> 360도 어라운드 뷰</label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> 에어백(사이드)</label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> 에어백</label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> 에어백(커튼)</label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> 후방 카메라</label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> ESP 차체자세제어장치</label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> LSD 차동제한장치</label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> 감지센서(전방)</label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> 경사로밀림방지</label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> 블랙박스</label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> 스탑앤고</label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> 자동긴급제동</label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> 후측방 경보 시스템(전방)</label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> 후측방 경보 시스템(후방)</label>
+                  </div>
+                </div>
+              </details>
+              <!-- 편의/미디어 -->
+              <details class="option-category group bg-white border border-gray-200 rounded-lg overflow-hidden">
+                <summary class="flex items-center justify-between px-4 py-3 cursor-pointer list-none font-medium text-gray-900 hover:bg-gray-50 [&::-webkit-details-marker]:hidden">
+                  <span>편의/미디어</span>
+                  <svg class="w-5 h-5 text-gray-500 transition-transform group-open:rotate-180 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                </summary>
+                <div class="px-4 pb-4 pt-1 border-t border-gray-100">
+                  <div class="flex flex-wrap gap-2">
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> AUX 단자</label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> 전자식 주차브레이크(EPB)</label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> 헤드업디스플레이(HUD)</label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> USB 단자</label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> 네비게이션</label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> 레인센서</label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> 뒷좌석 AV모니터</label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> 앞좌석 AV모니터</label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> 무선도어 잠금장치</label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> 블루투스</label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> 스마트키</label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> 오토라이트</label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> 사이드 스텝</label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> 크루즈 컨트롤(어댑티브)</label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> 크루즈 컨트롤(일반)</label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> 자동 에어컨</label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> CD플레이어</label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> 공기청정기</label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> 냉장고</label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> 무선충전</label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> 전동접이식백미러</label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> 커튼/블라인드(뒷좌석)</label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> 하이패스</label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> 버튼 시동 키</label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> 스마트폰미러링</label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> 도난경보기</label>
+                  </div>
+                </div>
+              </details>
+              <!-- 시트 -->
+              <details class="option-category group bg-white border border-gray-200 rounded-lg overflow-hidden">
+                <summary class="flex items-center justify-between px-4 py-3 cursor-pointer list-none font-medium text-gray-900 hover:bg-gray-50 [&::-webkit-details-marker]:hidden">
+                  <span>시트</span>
+                  <svg class="w-5 h-5 text-gray-500 transition-transform group-open:rotate-180 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                </summary>
+                <div class="px-4 pb-4 pt-1 border-t border-gray-100">
+                  <div class="flex flex-wrap gap-2">
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> 열선시트 (앞좌석)</label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> 전동시트 (뒷좌석)</label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> 전동시트 (운전석)</label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> 통풍시트 (뒷좌석)</label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> 통풍시트 (앞좌석)</label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> 가죽시트</label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> 메모리시트 (운전석)</label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> 메모리시트 (동승석)</label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> 마사지시트</label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-sm"><input type="checkbox" class="rounded border-gray-300"> 열선시트 (뒷좌석)</label>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </div>
+
+          <!-- 6. 정보 입력 -->
+          <div class="pb-6">
+            <h2 class="text-lg font-semibold text-gray-900 mb-1">6. 정보 입력</h2>
+            <p class="text-sm text-gray-500 mb-4">목적지, 입찰 기간, 필요 대수를 입력하세요.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">도착 국가</label>
+                <select id="dest-country" class="w-full border border-gray-300 rounded-lg px-4 py-2">
+                  <option value="">선택</option>
+                  <option value="mongolia">몽골</option>
+                  <option value="kyrgyzstan">키르기스스탄</option>
+                  <option value="vietnam">베트남</option>
+                  <option value="russia">러시아</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">도착 항구</label>
+                <select id="dest-port" class="w-full border border-gray-300 rounded-lg px-4 py-2 bg-gray-100" disabled>
+                  <option value="">도착 국가를 먼저 선택하세요</option>
+                </select>
+              </div>
+              <div class="md:col-span-2">
+                <label class="block text-sm font-medium text-gray-700 mb-2">입찰 기간 (일)</label>
+                <div class="space-y-2">
+                  <input type="range" id="bid-days-slider" min="1" max="30" value="7" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-blue-600">
+                  <div class="flex items-center gap-2">
+                    <input type="number" id="bid-days-input" min="1" max="30" value="7" class="w-24 border border-gray-300 rounded-lg px-3 py-2">
+                    <span class="text-sm text-gray-500">일</span>
+                  </div>
+                </div>
+              </div>
+              <div class="md:col-span-2">
+                <label class="block text-sm font-medium text-gray-700 mb-2">필요한 차량 대수</label>
+                <div class="space-y-2">
+                  <input type="range" id="vehicle-count-slider" min="1" max="10" value="1" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-blue-600">
+                  <div class="flex items-center gap-2">
+                    <input type="number" id="vehicle-count-input" min="1" max="10" value="1" class="w-24 border border-gray-300 rounded-lg px-3 py-2">
+                    <span class="text-sm text-gray-500">대</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3 pt-4">
+            <button class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 font-medium">공고 등록</button>
+            <button class="border border-gray-300 text-gray-700 px-6 py-3 rounded-lg hover:bg-gray-50 font-medium">임시 저장</button>
+          </div>
+        </div>
+
+        <aside class="w-full lg:max-w-sm space-y-4">
+          <div class="bg-gray-50 border border-gray-200 rounded-lg p-4">
+            <h2 class="text-sm font-semibold text-gray-900">임시 저장 글</h2>
+            <p class="text-sm text-gray-500 mt-1">뒤로 가기나 임시 저장한 글을 불러와 이어서 작성할 수 있어요.</p>
+            <div class="mt-3 space-y-2">
+              <button type="button" class="w-full text-left bg-white border border-gray-200 rounded-lg p-3 hover:bg-gray-50">
+                <p class="text-sm font-semibold text-gray-900">현대 투싼 · 2021~2023 · $20k</p>
+                <p class="text-xs text-gray-500 mt-1">임시 저장 3일 전 · 불러오기</p>
+              </button>
+              <button type="button" class="w-full text-left bg-white border border-gray-200 rounded-lg p-3 hover:bg-gray-50">
+                <p class="text-sm font-semibold text-gray-900">기아 K5 · 2020~2022 · $15k</p>
+                <p class="text-xs text-gray-500 mt-1">임시 저장 1시간 전 · 불러오기</p>
+              </button>
+              <p class="text-xs text-gray-400 text-center py-2">임시 저장한 글이 없으면 여기에 표시됩니다</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-gray-800 text-gray-400 mt-16">
+    <div class="max-w-7xl mx-auto px-6 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div>
+          <h4 class="text-white font-semibold mb-4">서비스 정보</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#" class="hover:text-white">회사 소개</a></li>
+            <li><a href="#" class="hover:text-white">서비스 안내</a></li>
+            <li><a href="#" class="hover:text-white">자주 하는 질문</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-white font-semibold mb-4">이용약관</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#" class="hover:text-white">개인정보처리방침</a></li>
+            <li><a href="#" class="hover:text-white">서비스 이용약관</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-white font-semibold mb-4">고객센터</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#" class="hover:text-white">1:1 문의</a></li>
+            <li><a href="#" class="hover:text-white">공지사항</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-white font-semibold text-xl mb-4">🌶️ 후추</h4>
+          <p class="text-sm">
+            B2B 중고차 수출 플랫폼<br>
+            신뢰할 수 있는 글로벌 거래
+          </p>
+        </div>
+      </div>
+      <div class="border-t border-gray-700 mt-8 pt-8 text-sm text-center">
+        © 2025 whochoo. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var submodelsByModel = {
+        ioniq6: ['롱레인지 2WD', '롱레인지 4WD', '스탠다드 2WD'],
+        sonata: ['DN8 2.0 프리미엄', 'DN8 2.0 시그니처', 'DN8 2.0 N라인'],
+        k5: ['DL3 2.0 시그니처', 'DL3 2.0 GT라인', 'DL3 2.0 프리미엄'],
+        sportage: ['NQ5 2.0 시그니처', 'NQ5 2.0 프리미엄', 'NQ5 1.6T 시그니처'],
+        tucson: ['NX4 1.6T 프리미엄', 'NX4 1.6T 시그니처', 'NX4 2.0 프리미엄']
+      };
+
+      var gradesBySubmodel = {
+        '롱레인지 2WD': ['프리미엄', '시그니처'],
+        '롱레인지 4WD': ['프리미엄', '시그니처'],
+        '스탠다드 2WD': ['스탠다드', '프리미엄'],
+        'DN8 2.0 프리미엄': ['프리미엄'],
+        'DN8 2.0 시그니처': ['시그니처'],
+        'DN8 2.0 N라인': ['N라인'],
+        'DL3 2.0 시그니처': ['시그니처'],
+        'DL3 2.0 GT라인': ['GT라인'],
+        'DL3 2.0 프리미엄': ['프리미엄'],
+        'NQ5 2.0 시그니처': ['시그니처'],
+        'NQ5 2.0 프리미엄': ['프리미엄'],
+        'NQ5 1.6T 시그니처': ['시그니처'],
+        'NX4 1.6T 프리미엄': ['프리미엄'],
+        'NX4 1.6T 시그니처': ['시그니처'],
+        'NX4 2.0 프리미엄': ['프리미엄']
+      };
+
+      var modelSelect = document.getElementById('vehicle-model');
+      var submodelSelect = document.getElementById('vehicle-submodel');
+      var gradeSelect = document.getElementById('grade-select');
+
+      function updateGradeSelect() {
+        var submodel = submodelSelect.value;
+        gradeSelect.innerHTML = '';
+        gradeSelect.disabled = true;
+        gradeSelect.classList.add('bg-gray-100');
+
+        if (!submodel) {
+          var opt = document.createElement('option');
+          opt.value = '';
+          opt.textContent = '세부 모델을 먼저 선택하세요';
+          gradeSelect.appendChild(opt);
+          return;
+        }
+
+        var grades = gradesBySubmodel[submodel];
+        if (grades && grades.length) {
+          gradeSelect.disabled = false;
+          gradeSelect.classList.remove('bg-gray-100');
+          var first = document.createElement('option');
+          first.value = '';
+          first.textContent = '등급 선택';
+          gradeSelect.appendChild(first);
+          grades.forEach(function (g) {
+            var opt = document.createElement('option');
+            opt.value = g;
+            opt.textContent = g;
+            gradeSelect.appendChild(opt);
+          });
+        }
+      }
+
+      modelSelect.addEventListener('change', function () {
+        var value = this.value;
+        submodelSelect.innerHTML = '';
+        submodelSelect.disabled = true;
+        submodelSelect.classList.add('bg-gray-100');
+        updateGradeSelect();
+
+        if (!value) {
+          var opt = document.createElement('option');
+          opt.value = '';
+          opt.textContent = '먼저 차량 모델을 선택하세요';
+          submodelSelect.appendChild(opt);
+          return;
+        }
+
+        var list = submodelsByModel[value];
+        if (list && list.length) {
+          submodelSelect.disabled = false;
+          submodelSelect.classList.remove('bg-gray-100');
+          var first = document.createElement('option');
+          first.value = '';
+          first.textContent = '세부 모델 선택';
+          submodelSelect.appendChild(first);
+          list.forEach(function (label) {
+            var opt = document.createElement('option');
+            opt.value = label;
+            opt.textContent = label;
+            submodelSelect.appendChild(opt);
+          });
+        }
+      });
+
+      submodelSelect.addEventListener('change', updateGradeSelect);
+
+      // 연식 범위: 한 개의 듀얼 레인지 슬라이더 + 입력 동기화
+      var yearMin = document.getElementById('year-min');
+      var yearMax = document.getElementById('year-max');
+      var yearMinInput = document.getElementById('year-min-input');
+      var yearMaxInput = document.getElementById('year-max-input');
+      var yearRangeFill = document.getElementById('year-range-fill');
+      var yearRangeMin = 2015;
+      var yearRangeMax = 2026;
+
+      function clampYear(v) { return Math.max(yearRangeMin, Math.min(yearRangeMax, parseInt(v, 10) || yearRangeMin)); }
+
+      function updateYearRangeFill() {
+        var minVal = parseInt(yearMin.value, 10);
+        var maxVal = parseInt(yearMax.value, 10);
+        var range = yearRangeMax - yearRangeMin;
+        var left = ((minVal - yearRangeMin) / range) * 100;
+        var width = ((maxVal - minVal) / range) * 100;
+        yearRangeFill.style.left = left + '%';
+        yearRangeFill.style.width = width + '%';
+      }
+
+      yearMin.addEventListener('input', function () {
+        var v = clampYear(this.value);
+        yearMinInput.value = v;
+        if (v > parseInt(yearMax.value, 10)) { yearMax.value = v; yearMaxInput.value = v; }
+        updateYearRangeFill();
+      });
+      yearMax.addEventListener('input', function () {
+        var v = clampYear(this.value);
+        yearMaxInput.value = v;
+        if (v < parseInt(yearMin.value, 10)) { yearMin.value = v; yearMinInput.value = v; }
+        updateYearRangeFill();
+      });
+      yearMinInput.addEventListener('input', function () {
+        var v = clampYear(this.value);
+        yearMin.value = v;
+        if (v > parseInt(yearMax.value, 10)) { yearMax.value = v; yearMaxInput.value = v; }
+        updateYearRangeFill();
+      });
+      yearMaxInput.addEventListener('input', function () {
+        var v = clampYear(this.value);
+        yearMax.value = v;
+        if (v < parseInt(yearMin.value, 10)) { yearMin.value = v; yearMinInput.value = v; }
+        updateYearRangeFill();
+      });
+      updateYearRangeFill();
+
+      // 최대 주행거리: 슬라이더 ↔ 입력 동기화
+      var mileageSlider = document.getElementById('mileage-slider');
+      var mileageInput = document.getElementById('mileage-input');
+      mileageSlider.addEventListener('input', function () {
+        mileageInput.value = this.value;
+      });
+      mileageInput.addEventListener('input', function () {
+        var v = Math.max(0, Math.min(500000, parseInt(this.value, 10) || 0));
+        mileageSlider.value = Math.min(200000, v);
+        this.value = v;
+      });
+
+      // 최대 가격: 슬라이더 ↔ 입력 동기화
+      var priceSlider = document.getElementById('price-slider');
+      var priceInput = document.getElementById('price-input');
+      priceSlider.addEventListener('input', function () {
+        priceInput.value = this.value;
+      });
+      priceInput.addEventListener('input', function () {
+        var v = Math.max(0, parseInt(this.value, 10) || 0);
+        priceSlider.value = Math.min(50000, v);
+        priceInput.value = v;
+      });
+
+      // 도착 국가 선택 시 도착 항구 드롭다운 채우기
+      var portsByCountry = {
+        mongolia: ['울란바토르', '에르데네트', '다르한', '초이발산'],
+        kyrgyzstan: ['비슈케크', '오시', '잘랄아바드', '카라콜'],
+        vietnam: ['하이퐁', '호치민', '다낭', '꺼넥'],
+        russia: ['블라디보스토크', '나홋카', '보스토치니', '플라스트']
+      };
+      var destCountry = document.getElementById('dest-country');
+      var destPort = document.getElementById('dest-port');
+      destCountry.addEventListener('change', function () {
+        var country = this.value;
+        destPort.innerHTML = '';
+        destPort.disabled = true;
+        destPort.classList.add('bg-gray-100');
+        if (!country) {
+          var opt = document.createElement('option');
+          opt.value = '';
+          opt.textContent = '도착 국가를 먼저 선택하세요';
+          destPort.appendChild(opt);
+          return;
+        }
+        var ports = portsByCountry[country];
+        if (ports && ports.length) {
+          destPort.disabled = false;
+          destPort.classList.remove('bg-gray-100');
+          var first = document.createElement('option');
+          first.value = '';
+          first.textContent = '항구 선택';
+          destPort.appendChild(first);
+          ports.forEach(function (name) {
+            var opt = document.createElement('option');
+            opt.value = name;
+            opt.textContent = name;
+            destPort.appendChild(opt);
+          });
+        }
+      });
+
+      // 입찰 기간: 슬라이더 ↔ 입력 동기화 (1~30일)
+      var bidDaysSlider = document.getElementById('bid-days-slider');
+      var bidDaysInput = document.getElementById('bid-days-input');
+      bidDaysSlider.addEventListener('input', function () {
+        bidDaysInput.value = this.value;
+      });
+      bidDaysInput.addEventListener('input', function () {
+        var v = Math.max(1, Math.min(30, parseInt(this.value, 10) || 1));
+        bidDaysSlider.value = v;
+        this.value = v;
+      });
+
+      // 필요 차량 대수: 슬라이더 ↔ 입력 동기화 (1~10대)
+      var vehicleCountSlider = document.getElementById('vehicle-count-slider');
+      var vehicleCountInput = document.getElementById('vehicle-count-input');
+      vehicleCountSlider.addEventListener('input', function () {
+        vehicleCountInput.value = this.value;
+      });
+      vehicleCountInput.addEventListener('input', function () {
+        var v = Math.max(1, Math.min(10, parseInt(this.value, 10) || 1));
+        vehicleCountSlider.value = v;
+        this.value = v;
+      });
+    })();
+  </script>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = 'whochoo_buyer_logged_in';
+      var btnLogin = document.getElementById('btn-login');
+      var headerLoggedIn = document.getElementById('header-logged-in');
+      var btnNotification = document.getElementById('btn-notification');
+      var overlay = document.getElementById('notification-overlay');
+      var overlayBackdrop = document.getElementById('notification-overlay-backdrop');
+      var btnClose = document.getElementById('notification-close');
+      function isLoggedIn() { return localStorage.getItem(STORAGE_KEY) === '1'; }
+      function setLoggedIn(value) {
+        if (value) {
+          localStorage.setItem(STORAGE_KEY, '1');
+          if (btnLogin) btnLogin.classList.add('hidden');
+          if (headerLoggedIn) { headerLoggedIn.classList.remove('hidden'); headerLoggedIn.classList.add('flex'); }
+        } else {
+          localStorage.removeItem(STORAGE_KEY);
+          if (btnLogin) btnLogin.classList.remove('hidden');
+          if (headerLoggedIn) { headerLoggedIn.classList.add('hidden'); headerLoggedIn.classList.remove('flex'); }
+        }
+      }
+      function showNotificationPanel() { if (overlay) { overlay.classList.remove('hidden'); overlay.setAttribute('aria-hidden', 'false'); } }
+      function hideNotificationPanel() { if (overlay) { overlay.classList.add('hidden'); overlay.setAttribute('aria-hidden', 'true'); } }
+      if (btnLogin) btnLogin.addEventListener('click', function (e) { e.preventDefault(); setLoggedIn(true); });
+      if (btnNotification) btnNotification.addEventListener('click', showNotificationPanel);
+      if (overlayBackdrop) overlayBackdrop.addEventListener('click', hideNotificationPanel);
+      if (btnClose) btnClose.addEventListener('click', hideNotificationPanel);
+      if (isLoggedIn()) setLoggedIn(true);
+    })();
+  </script>
+
+</body>
+</html>
+
